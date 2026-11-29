@@ -6,7 +6,7 @@ guarda a fotografia original ao lado das páginas que fez dela. Os livros antigo
 
 Nasceu para a Biblioteca Hortícola, uma biblioteca digital de livros portugueses antigos de horticultura.
 
-**Estado: no princípio, e a mudar.** A versão 0.2.1 é a primeira pública: já se usa em livros a sério, mas
+**Estado: no princípio, e a mudar.** O Copista é público desde a versão 0.2.1: já se usa em livros a sério, mas
 ainda tem arestas por limar e pode mudar de uma versão para a outra.
 
 *Read in English: [README.md](README.md).*
@@ -17,11 +17,16 @@ ainda tem arestas por limar e pode mudar de uma versão para a outra.
   documentos UVC (USB Video Class) normal: liga sozinho a primeira câmara USB que não seja da Apple (nunca um iPhone nem
   uma câmara virtual), e qualquer outra câmara que o Mac veja pode escolher-se no menu da câmara.
 - **Fotografia automática** (ou à mão, com a barra de espaços): depois de virada a página e de ela ficar parada
-  um instante, tira uma fotografia; uma mão que passe sobre a mesma página não a faz tirar outra.
+  um instante, tira uma fotografia; uma mão que passe sobre a mesma página não a faz tirar outra. Tirado o livro,
+  espera pelo seguinte, sem fotografar o tapete vazio nem os pesos de vidro.
 - **Livros abertos**: encontra o papel sobre o tapete escuro, separa as páginas pela dobra e planifica cada uma
   com o [UVDoc](https://github.com/tanguymagne/UVDoc), uma pequena rede neuronal a correr em Core ML (cerca de
-  0,2 s por página num M4 Pro). A página plana mantém a escala da fotografia.
-- **Folhas soltas e capas** são endireitadas (perspectiva) pelo contorno, encontrado com o Apple Vision.
+  0,2 s por página num M4 Pro). A rede vê só a página (o que passa da dobra, e as folhas em leque para lá da
+  página, pintam-se da cor do tapete), e uma página com uma tabela é depois posta em esquadria pelas réguas dela.
+  A página plana mantém a escala da fotografia.
+- **Folhas soltas e capas** são endireitadas (perspectiva) pelo contorno, encontrado com o Apple Vision. Num
+  livro fotografado aberto, a primeira e a última fotografia de uma só página são tidas como as capas, a não ser
+  que se marquem de outra maneira.
 - **Páginas saltadas**: lê os números impressos à medida que se fotografa, e avisa com um som quando parece
   faltar uma página.
 - **Luz por igual**: a luz do scanner mede-se uma vez sobre papel branco, e todas as páginas saem com a luz
@@ -74,12 +79,6 @@ test`) e uma ferramenta de linha de comandos, o `copista-cli` (os exemplos estã
 Alguns testes correm sobre fotografias de livros a sério, que não estão no repositório: saltam-se, a não ser que
 a variável de ambiente `COPISTA_TEST_PHOTOS` indique uma pasta que as tenha. Os detectores foram afinados num
 banco de ensaio dessas fotografias, que também não vem incluído.
-
-## Problemas conhecidos
-
-- As verificações escondidas de programador (os argumentos de arranque `-moveCheck` e `-watchCheck`) gravam nas
-  definições da própria aplicação (`com.duodsgn.Copista`), em vez de terem definições suas. São verificações de
-  programador, que a aplicação nunca corre sozinha; será corrigido na 0.2.2.
 
 ## Créditos
 

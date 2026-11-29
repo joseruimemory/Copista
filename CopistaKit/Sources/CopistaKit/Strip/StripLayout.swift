@@ -20,7 +20,8 @@ public struct StripLayout: Equatable, Sendable {
         self.gutter = gutter
     }
 
-    /// A photograph in the strip: its role, and its first and last page among the pages of the strip.
+    /// A photograph in the strip: its role in the book (`BookManifest.role(of:)`), and its first and last page among the
+    /// pages of the strip.
     public struct Group: Equatable, Sendable {
         public let id: String
         public let role: PageRole
@@ -35,7 +36,7 @@ public struct StripLayout: Equatable, Sendable {
             if let last = groups.last, last.id == entry.capture.id {
                 groups[groups.count - 1] = Group(id: last.id, role: last.role, first: last.first, last: index)
             } else {
-                groups.append(Group(id: entry.capture.id, role: entry.capture.role, first: index, last: index))
+                groups.append(Group(id: entry.capture.id, role: entry.role, first: index, last: index))
             }
         }
         return groups
@@ -44,7 +45,7 @@ public struct StripLayout: Equatable, Sendable {
     /// The page of the strip before which the gap opens for `slot` of the dragged photograph's run (the count of the
     /// strip's pages: after the last one). Nil without a slot.
     public static func gapIndex(in manifest: BookManifest, dragging id: String, slot: Int?) -> Int? {
-        guard let slot, let role = manifest.captures.first(where: { $0.id == id })?.role else { return nil }
+        guard let slot, let role = manifest.role(of: id) else { return nil }
         let run = groups(manifest).filter { $0.role == role }
         guard let last = run.last else { return nil }
         return slot < run.count ? run[max(0, slot)].first : last.last + 1
@@ -67,7 +68,7 @@ public struct StripLayout: Equatable, Sendable {
     /// photograph under the pointer away from the pointer, never across it.
     public func slot(at x: CGFloat, in manifest: BookManifest, dragging id: String, pageCount: Int,
                      currentSlot: Int?) -> Int? {
-        guard let role = manifest.captures.first(where: { $0.id == id })?.role else { return nil }
+        guard let role = manifest.role(of: id) else { return nil }
         let run = Self.groups(manifest).filter { $0.role == role }
         guard let from = run.firstIndex(where: { $0.id == id }) else { return nil }
         let gap = Self.gapIndex(in: manifest, dragging: id, slot: currentSlot)

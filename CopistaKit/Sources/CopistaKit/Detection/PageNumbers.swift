@@ -587,19 +587,19 @@ public enum SkippedPages {
 
 extension SkippedPages.Capture {
     /// The captures of a book in reading order (covers first and last, as the pages are ordered), with the numbers
-    /// kept in its records; `reading` gives, for a capture, numbers read just now in place of the kept ones.
+    /// kept in its records; `reading` gives, for a capture, numbers read just now in place of the kept ones. A cover is
+    /// one by its role in the book: marked, or assumed from its place (`BookManifest.assumedCovers`), as the strip and
+    /// the export have it.
     public static func of(_ manifest: BookManifest, reading: [String: [[Int]]] = [:]) -> [SkippedPages.Capture] {
-        var ids: [String] = []
-        for entry in manifest.orderedPages where ids.last != entry.capture.id { ids.append(entry.capture.id) }
-        var byID: [String: CaptureRecord] = [:]
-        for c in manifest.captures { byID[c.id] = c }
-        return ids.compactMap { id in
-            guard let c = byID[id] else { return nil }
-            let numbers = reading[id] ?? c.pages.map { page in
+        var captures: [(record: CaptureRecord, role: PageRole)] = []
+        for entry in manifest.orderedPages where captures.last?.record.id != entry.capture.id {
+            captures.append((entry.capture, entry.role))
+        }
+        return captures.map { c, role in
+            let numbers = reading[c.id] ?? c.pages.map { page in
                 page.printedCandidates ?? page.printedNumber.flatMap(Int.init).map { [$0] } ?? []
             }
-            return SkippedPages.Capture(id: id, spread: c.pages.count == 2,
-                                        cover: c.role == .frontCover || c.role == .backCover, numbers: numbers)
+            return SkippedPages.Capture(id: c.id, spread: c.pages.count == 2, cover: role != .page, numbers: numbers)
         }
     }
 }

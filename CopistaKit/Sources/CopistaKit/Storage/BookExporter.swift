@@ -131,14 +131,15 @@ public enum BookExporter {
                 named[label] = seen
                 leaf = seen == 1 ? "\(name)-\(label).\(ext)" : "\(name)-\(label)-\(seen).\(ext)"
             } else {
-                switch entry.capture.role {
+                // The role in the book: a cover nobody marked is named as one too (`BookManifest.assumedCovers`).
+                switch entry.role {
                 case .page:
                 number += 1
                 leaf = String(format: "%@-%04d.%@", name, number, ext)
             case .frontCover, .backCover:
-                let label = entry.capture.role == .frontCover ? "cover" : "back-cover"
-                let seen = covers[entry.capture.role, default: 0] + 1
-                covers[entry.capture.role] = seen
+                let label = entry.role == .frontCover ? "cover" : "back-cover"
+                let seen = covers[entry.role, default: 0] + 1
+                covers[entry.role] = seen
                 leaf = seen == 1 ? "\(name)-\(label).\(ext)" : "\(name)-\(label)-\(seen).\(ext)"
                 }
             }

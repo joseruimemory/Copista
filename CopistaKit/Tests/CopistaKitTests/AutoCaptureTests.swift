@@ -272,6 +272,87 @@ final class AutoCaptureTests: XCTestCase {
         XCTAssertEqual(hits.count, 1)
     }
 
+    /// When the book is lifted away, Auto must not photograph the mat, and must not need switching off.
+    /// The mat as the scanner shows it then (lifted to grey by the auto-exposure, the lamp's light a soft band, the glass
+    /// weights at the sides), the book lifted away, a hand passing, the mat again: no picture, and the state says it is
+    /// waiting for the book. A book laid down next is photographed, once; lifted away again, nothing.
+    func testAutoWaitsForTheBookWhenTheMatIsEmpty() {
+        final class Seen: @unchecked Sendable { var hits = 0; var state = AutoCaptureState.idle }
+        let seen = Seen()
+        let hub = FrameHub()
+        hub.onAutoTrigger = { seen.hits += 1 }
+        hub.onStatus = { seen.state = $0.state }
+        let mat = TestImages.liftedMat(width: 640, height: 480)
+        var book = TestImages.gray(width: 640, height: 480, value: 16)
+        TestImages.fill(&book, CGRect(x: 150, y: 60, width: 340, height: 360), value: 215)
+        TestImages.fill(&book, CGRect(x: 317, y: 60, width: 6, height: 360), value: 120)
+        // The next book: a cover, smaller and elsewhere (the same book laid back as it was is the page already taken).
+        var next = TestImages.gray(width: 640, height: 480, value: 16)
+        TestImages.fill(&next, CGRect(x: 220, y: 90, width: 200, height: 290), value: 205)
+        TestImages.fill(&next, CGRect(x: 250, y: 140, width: 140, height: 60), value: 70)
+        var hand = mat
+        TestImages.fill(&hand, CGRect(x: 300, y: 200, width: 90, height: 280), value: 150)
+        var t = 0.0
+        func play(_ image: PixelImage, seconds: Double) {
+            for _ in 0..<Int(seconds * 10) {
+                hub.ingest(VideoFrame(pixelBuffer: image.makePixelBuffer()!, time: t))
+                t += 0.1
+            }
+        }
+        hub.autoCaptureEnabled = true
+        play(book, seconds: 3)
+        XCTAssertEqual(seen.hits, 1, "the book in place when Auto is switched on")
+        // Lifted away: the hands, then the empty mat.
+        for k in 0..<8 { play(k % 2 == 0 ? hand : book, seconds: 0.1) }
+        play(mat, seconds: 4)
+        XCTAssertEqual(seen.hits, 1, "the empty mat is not photographed")
+        XCTAssertEqual(seen.state, .waitingForBook)
+        for k in 0..<10 { play(k % 2 == 0 ? hand : mat, seconds: 0.1) }
+        play(mat, seconds: 3)
+        XCTAssertEqual(seen.hits, 1, "nor after a hand")
+        XCTAssertEqual(seen.state, .waitingForBook)
+        XCTAssertTrue(hub.autoCaptureEnabled, "Auto stays on")
+        // The next book laid down, then lifted away too.
+        for k in 0..<8 { play(k % 2 == 0 ? hand : next, seconds: 0.1) }
+        play(next, seconds: 3)
+        XCTAssertEqual(seen.hits, 2, "the next book is photographed")
+        XCTAssertNotEqual(seen.state, .waitingForBook)
+        for k in 0..<8 { play(k % 2 == 0 ? hand : next, seconds: 0.1) }
+        play(mat, seconds: 3)
+        XCTAssertEqual(seen.hits, 2)
+        XCTAssertEqual(seen.state, .waitingForBook)
+    }
+
+    /// The emptiness shown is measured twice a second, and may be from before the book was laid down or lifted away: the
+    /// decision to photograph asks about the frame itself.
+    func testTheDecisionAsksAboutTheFrameItself() {
+        var config = AutoCaptureConfig()
+        config.stillSeconds = 0.5
+        let still = TestImages.frame(value: 40)
+        let moved = TestImages.frame(value: 40).pixels.enumerated().map { $0.offset % 3 == 0 ? UInt8(200) : $0.element }
+        let moving = AnalysisFrame(width: still.width, height: still.height, pixels: moved)
+        func run(shown: Bool, now: Bool) -> (captured: Bool, empty: Bool, state: AutoCaptureState) {
+            var detector = AutoCaptureDetector(config: config)
+            var t = 0.0
+            for k in 0..<4 { _ = detector.ingest(k % 2 == 0 ? moving : still, at: t); t += 0.1 }
+            var result = (captured: false, empty: false, state: AutoCaptureState.idle)
+            for _ in 0..<12 {
+                let d = detector.ingest(still, at: t, scene: StillScene(emptyMat: shown, emptyMatNow: { now }))
+                if d.shouldCapture { result.captured = true }
+                if d.emptyMat { result.empty = true; result.state = d.state }
+                t += 0.1
+            }
+            return result
+        }
+        // Laid down: shown empty a moment ago, a book now.
+        XCTAssertTrue(run(shown: true, now: false).captured)
+        // Lifted away: shown with a book a moment ago, empty now.
+        let lifted = run(shown: false, now: true)
+        XCTAssertFalse(lifted.captured)
+        XCTAssertTrue(lifted.empty)
+        XCTAssertEqual(lifted.state, .waitingForBook)
+    }
+
     private func shifted(_ p: [UInt8], _ w: Int, _ h: Int, _ dx: Int, _ dy: Int) -> [UInt8] {
         var q = [UInt8](repeating: 18, count: w * h)
         for y in 0..<h { for x in 0..<w {

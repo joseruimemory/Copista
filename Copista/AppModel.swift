@@ -7,6 +7,38 @@ import ImageIO
 import Observation
 import os
 
+/// Where Copista keeps its settings: the user's own defaults (`com.duodsgn.Copista`) in use; in a check (`-moveCheck`,
+/// `-watchCheck`), a domain of the checks' own, emptied when the check starts and when it quits. A check changes the
+/// scans' folder, the scan open and the simulated scanner's folder as it goes, and until 0.2.2 those went into the
+/// user's settings: Copista then opened on a check's folder, with a scan in a temporary folder. The launch arguments
+/// (`-libraryPath FOLDER`) are read in both. Every setting of the app, and every `@AppStorage`, goes through `store`.
+enum CopistaDefaults {
+    /// The checks' own domain.
+    static let checkDomain = "com.duodsgn.Copista.checks"
+
+    /// Copista is running a check (`-moveCheck FOLDER` or `-watchCheck FOLDER`, read from the launch arguments).
+    static let isCheck = checkFolder != nil
+
+    /// The folder a check works in, from its launch argument.
+    static var checkFolder: URL? {
+        ["moveCheck", "watchCheck"].lazy.compactMap { UserDefaults.standard.string(forKey: $0) }.first { !$0.isEmpty }
+            .map { URL(fileURLWithPath: $0, isDirectory: true) }
+    }
+
+    static let store: UserDefaults = {
+        guard isCheck, let checks = UserDefaults(suiteName: checkDomain) else { return .standard }
+        // What an earlier check left is not this one's.
+        checks.removePersistentDomain(forName: checkDomain)
+        return checks
+    }()
+
+    /// At the end of a check: nothing of it is kept.
+    static func forgetCheck() {
+        guard isCheck else { return }
+        store.removePersistentDomain(forName: checkDomain)
+    }
+}
+
 /// Where the live picture comes from.
 enum SourceChoice: Hashable {
     case camera(String)
@@ -147,17 +179,17 @@ final class AppModel {
     // MARK: Settings (kept in UserDefaults)
 
     var libraryURL: URL {
-        didSet { UserDefaults.standard.set(libraryURL.path, forKey: Keys.library); reloadLibrary(); watchLibrary() }
+        didSet { CopistaDefaults.store.set(libraryURL.path, forKey: Keys.library); reloadLibrary(); watchLibrary() }
     }
     var simulatorFolder: URL? {
-        didSet { UserDefaults.standard.set(simulatorFolder?.path, forKey: Keys.simulator) }
+        didSet { CopistaDefaults.store.set(simulatorFolder?.path, forKey: Keys.simulator) }
     }
     var rotate180: Bool {
-        didSet { UserDefaults.standard.set(rotate180, forKey: Keys.rotate); pipeline.settings.rotate180 = rotate180 }
+        didSet { CopistaDefaults.store.set(rotate180, forKey: Keys.rotate); pipeline.settings.rotate180 = rotate180 }
     }
     var stillSeconds: Double {
         didSet {
-            UserDefaults.standard.set(stillSeconds, forKey: Keys.stillSeconds)
+            CopistaDefaults.store.set(stillSeconds, forKey: Keys.stillSeconds)
             var config = hub.autoCaptureConfig
             config.stillSeconds = stillSeconds
             hub.autoCaptureConfig = config
@@ -167,7 +199,7 @@ final class AppModel {
     /// off, every movement followed by stillness is a picture.
     var autoOnlyNewPages: Bool {
         didSet {
-            UserDefaults.standard.set(autoOnlyNewPages, forKey: Keys.onlyNewPages)
+            CopistaDefaults.store.set(autoOnlyNewPages, forKey: Keys.onlyNewPages)
             var config = hub.autoCaptureConfig
             config.onlyNewPages = autoOnlyNewPages
             hub.autoCaptureConfig = config
@@ -175,16 +207,16 @@ final class AppModel {
     }
     /// Frames averaged per picture (1, 2 or 4): more frames, less noise, a little slower.
     var framesPerPicture: Int {
-        didSet { UserDefaults.standard.set(framesPerPicture, forKey: Keys.frames) }
+        didSet { CopistaDefaults.store.set(framesPerPicture, forKey: Keys.frames) }
     }
     var keepOriginalsAsPNG: Bool {
         didSet {
-            UserDefaults.standard.set(keepOriginalsAsPNG, forKey: Keys.png)
+            CopistaDefaults.store.set(keepOriginalsAsPNG, forKey: Keys.png)
             pipeline.settings.originalFormat = keepOriginalsAsPNG ? .png : .jpeg(quality: 0.95)
         }
     }
     var playSound: Bool {
-        didSet { UserDefaults.standard.set(playSound, forKey: Keys.sound) }
+        didSet { CopistaDefaults.store.set(playSound, forKey: Keys.sound) }
     }
     /// The scanner's picture set from the light on the paper, not from the black mat its auto-exposure mostly sees:
     /// a light cover is no longer burnt out. On by default until the
@@ -192,7 +224,7 @@ final class AppModel {
     /// and the pages are then levelled anyway. Off, the scanner as it is.
     var measureLightOnPaper: Bool {
         didSet {
-            UserDefaults.standard.set(measureLightOnPaper, forKey: Keys.paperExposure)
+            CopistaDefaults.store.set(measureLightOnPaper, forKey: Keys.paperExposure)
             if measureLightOnPaper { attachPaperLight() } else { detachPaperLight() }
         }
     }
@@ -201,7 +233,7 @@ final class AppModel {
     /// default; the untouched photographs are never changed.
     var correctLight: Bool {
         didSet {
-            UserDefaults.standard.set(correctLight, forKey: Keys.correctLight)
+            CopistaDefaults.store.set(correctLight, forKey: Keys.correctLight)
             pipeline.settings.correctLight = correctLight
         }
     }
@@ -214,7 +246,7 @@ final class AppModel {
     private(set) var isCalibratingLight = false
     /// Scale applied to new books (pixels per inch), from the last calibration.
     var defaultDPI: Double? {
-        didSet { UserDefaults.standard.set(defaultDPI, forKey: Keys.dpi) }
+        didSet { CopistaDefaults.store.set(defaultDPI, forKey: Keys.dpi) }
     }
 
     // MARK: Capture controls
@@ -314,8 +346,9 @@ final class AppModel {
     var movesPending: Int { movesUnderWay }
     @ObservationIgnored private(set) var lastTrashed: URL?
 
-    /// Copista is running a check (`-moveCheck`), hidden: no alert is shown, and its window is never seen.
-    static let isCheck = ["moveCheck", "watchCheck"].contains { UserDefaults.standard.string(forKey: $0).map { !$0.isEmpty } ?? false }
+    /// Copista is running a check (`-moveCheck`), hidden: no alert is shown, and its window is never seen. Its settings
+    /// are kept apart from the user's (`CopistaDefaults`).
+    static let isCheck = CopistaDefaults.isCheck
 
     static let log = Logger(subsystem: "com.duodsgn.Copista", category: "app")
 
@@ -336,9 +369,12 @@ final class AppModel {
     }
 
     init() {
-        let defaults = UserDefaults.standard
+        let defaults = CopistaDefaults.store
         if let path = defaults.string(forKey: Keys.library) {
             libraryURL = URL(fileURLWithPath: path, isDirectory: true)
+        } else if let folder = CopistaDefaults.checkFolder {
+            // A check without `-libraryPath` works in its own folder, never in the user's scans.
+            libraryURL = folder
         } else {
             libraryURL = FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask)[0]
                 .appendingPathComponent("Copista", isDirectory: true)
@@ -733,7 +769,7 @@ final class AppModel {
         manifest = newBook?.manifest
         selectedCaptureID = manifest?.captures.last?.id
         replacingCaptureID = nil
-        UserDefaults.standard.set(newBook?.folder.path, forKey: Keys.lastBook)
+        CopistaDefaults.store.set(newBook?.folder.path, forKey: Keys.lastBook)
         watchOpenBook()
         // A book made before books had an identity gets one the first time it is opened (`Book.identity`), off the main
         // thread: it is a write of `book.json`, under the scan's lock.
@@ -880,13 +916,15 @@ final class AppModel {
         }
         pictureTaken()
 
-        // Covers are marked afterwards, in the inspector or the strip: every picture comes in as a page.
+        // Every picture comes in as a page; the covers are taken from their place (`BookManifest.assumedCovers`), or
+        // marked in the inspector or the strip.
         let mode = self.mode, role = PageRole.page, replacing = self.replacingCaptureID
         let manual = fixedGeometry(width: photo.width, height: photo.height, mode: mode)
         replacingCaptureID = nil
         let pipeline = self.pipeline
         store(in: book, replacing: replacing) { into in
-            try pipeline.add(photo: photo, to: into, mode: mode, role: role, manual: manual)
+            // A picture of the empty mat is dropped only when Auto took it; one taken by hand is kept whole.
+            try pipeline.add(photo: photo, to: into, mode: mode, role: role, manual: manual, byAuto: automatic)
         }
     }
 
@@ -894,7 +932,7 @@ final class AppModel {
 
     /// Whether the numbers printed on the pages are read after each picture, to say when pages were skipped.
     var warnSkippedPages: Bool {
-        didSet { UserDefaults.standard.set(warnSkippedPages, forKey: Keys.warnSkipped) }
+        didSet { CopistaDefaults.store.set(warnSkippedPages, forKey: Keys.warnSkipped) }
     }
 
     /// Reads the printed numbers of a capture just stored, keeps them with its pages, and says whether pages were
@@ -1043,7 +1081,7 @@ final class AppModel {
                 if let replacing, let index = book.manifest.captures.firstIndex(where: { $0.id == replacing }) {
                     let old = book.manifest.captures[index]
                     try book.moveCapture(id: record.id, to: index)
-                    try book.updateCapture(id: record.id) { $0.role = old.role }
+                    try book.updateCapture(id: record.id) { $0.role = old.role; $0.roleSetByHand = old.roleSetByHand }
                     try book.removeCapture(id: replacing)
                 }
                 if checkNumbers { skip = Self.checkNumbers(of: record, in: book) }
@@ -1088,7 +1126,7 @@ final class AppModel {
     private func showSettingsTabs(_ tabs: [String]) async {
         try? await Task.sleep(nanoseconds: 3_000_000_000)
         for (index, tab) in tabs.enumerated() {
-            UserDefaults.standard.set(tab, forKey: "settingsTab")
+            CopistaDefaults.store.set(tab, forKey: "settingsTab")
             if index == 0 { openSettings() }
             Self.log.info("settings check: the \(tab, privacy: .public) tab")
             try? await Task.sleep(nanoseconds: 6_000_000_000)
@@ -1760,7 +1798,7 @@ final class AppModel {
         manifest = nil
         selectedCaptureID = nil
         replacingCaptureID = nil
-        UserDefaults.standard.removeObject(forKey: Keys.lastBook)
+        CopistaDefaults.store.removeObject(forKey: Keys.lastBook)
         watchOpenBook()
     }
 

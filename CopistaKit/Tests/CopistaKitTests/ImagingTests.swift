@@ -144,9 +144,14 @@ final class PageLayoutDetectorTests: XCTestCase {
         XCTAssertTrue(PageLayoutDetector.showsEmptyMat(mat))
         let pipeline = CapturePipeline(dewarper: nil)
         for mode in [CaptureMode.auto, .single, .spread] {
-            let made = pipeline.makePages(from: mat, mode: mode)
+            // Taken by Auto: no page. Taken by hand: never thrown away, the photograph kept whole.
+            let made = pipeline.makePages(from: mat, mode: mode, byAuto: true)
             XCTAssertTrue(made.pages.isEmpty, "\(mode)")
             XCTAssertEqual(made.notes, ["page-not-found"], "\(mode)")
+            let byHand = pipeline.makePages(from: mat, mode: mode)
+            XCTAssertEqual(byHand.pages.count, 1, "\(mode)")
+            XCTAssertEqual(byHand.pages.first?.image.width, mat.width, "\(mode)")
+            XCTAssertEqual(byHand.notes, ["page-not-found"], "\(mode)")
         }
         var small = mat
         TestImages.fill(&small, CGRect(x: 700, y: 520, width: 260, height: 180), value: 220)
@@ -157,7 +162,74 @@ final class PageLayoutDetectorTests: XCTestCase {
         guard FileManager.default.fileExists(atPath: real) else { throw XCTSkip("not here: \(real)") }
         let photo = try ImageFiles.loadPixels(URL(fileURLWithPath: real))
         XCTAssertTrue(PageLayoutDetector.showsEmptyMat(photo))
-        XCTAssertTrue(pipeline.makePages(from: photo, mode: .auto).pages.isEmpty)
+        XCTAssertTrue(pipeline.makePages(from: photo, mode: .auto, byAuto: true).pages.isEmpty)
+    }
+
+    func testTheLampsLightOnTheLiftedMatIsNotPaper() throws {
+        let mat = TestImages.liftedMat()
+        XCTAssertTrue(PageLayoutDetector.showsEmptyMat(mat))
+        let pipeline = CapturePipeline(dewarper: nil)
+        XCTAssertTrue(pipeline.makePages(from: mat, mode: .auto, byAuto: true).pages.isEmpty)
+        // By hand, the photograph kept whole.
+        let byHand = pipeline.makePages(from: mat, mode: .auto)
+        XCTAssertEqual(byHand.pages.count, 1)
+        XCTAssertEqual(byHand.notes, ["page-not-found"])
+        // And on the analysis frame of the live view.
+        let frame = FrameSampler.sample(mat, targetWidth: 320)
+        XCTAssertTrue(PageLayoutDetector.showsEmptyMat(inGray: GrayImage(width: frame.width, height: frame.height, data: frame.pixels)))
+        // A real frame of the lifted mat, when the photographs are here (`RealPhotos`).
+        let real = RealPhotos.path("mesa/vazia-real.jpg")
+        guard FileManager.default.fileExists(atPath: real) else { throw XCTSkip("not here: \(real)") }
+        let photo = try ImageFiles.loadPixels(URL(fileURLWithPath: real))
+        XCTAssertTrue(PageLayoutDetector.showsEmptyMat(photo))
+        XCTAssertTrue(pipeline.makePages(from: photo, mode: .auto, byAuto: true).pages.isEmpty)
+    }
+
+    /// What is not the empty mat, though the paper's usual search may miss it: a black cover lying in the lamp's light
+    /// (it sends back 1.35 times the mat's light; one region with the band at first, then found above it, with its sharp
+    /// edge), a black cover at a book's exposure (22 levels over the mat), and a booklet of 5 × 7 cm (2 % of the picture).
+    /// A hand alone is not a book: its outline is no box.
+    func testDarkCoversAndBookletsAreBooksAndAHandIsNot() throws {
+        let cover = CGRect(x: 560, y: 260, width: 480, height: 660)
+        var lit = TestImages.liftedMat()
+        for y in Int(cover.minY)..<Int(cover.maxY) {
+            for x in Int(cover.minX)..<Int(cover.maxX) {
+                let i = (y * lit.width + x) * 4
+                for c in 0..<3 { lit.data[i + c] = UInt8(min(255, Double(lit.data[i + c]) * 1.35)) }
+            }
+        }
+        XCTAssertFalse(PageLayoutDetector.showsEmptyMat(lit))
+
+        var dark = TestImages.gray(width: 1600, height: 1200, value: 15)
+        TestImages.fill(&dark, cover, value: 37)
+        XCTAssertFalse(PageLayoutDetector.showsEmptyMat(dark))
+
+        var booklet = TestImages.gray(width: 1600, height: 1200, value: 15)
+        TestImages.fill(&booklet, CGRect(x: 700, y: 480, width: 170, height: 230), value: 215)
+        XCTAssertFalse(PageLayoutDetector.showsEmptyMat(booklet))
+
+        var hand = TestImages.gray(width: 1600, height: 1200, value: 15)
+        // An arm from the bottom edge, slanting to a palm: a capsule.
+        for y in 500..<1200 {
+            for x in 600..<1000 {
+                let t = max(0, min(1, (Double(y) - 600) / 600))
+                let cx = 760 + 120 * (1 - t), r = 60 + 30 * (1 - t)
+                guard abs(Double(x) - cx) < r || hypot(Double(x) - 880, Double(y) - 600) < 95 else { continue }
+                let i = (y * hand.width + x) * 4
+                hand.data[i] = 120; hand.data[i + 1] = 152; hand.data[i + 2] = 206
+            }
+        }
+        XCTAssertTrue(PageLayoutDetector.showsEmptyMat(hand))
+
+        // A very dark cover in the lamp's light: one soft region with the light at first, but its own sides, a little
+        // way from the region's, are sharp. A real cover darkened so, when the photographs are here (`RealPhotos`).
+        let real = RealPhotos.path("mesa/preta-horta01.jpg")
+        guard FileManager.default.fileExists(atPath: real) else { throw XCTSkip("not here: \(real)") }
+        let photo = try ImageFiles.loadPixels(URL(fileURLWithPath: real))
+        XCTAssertFalse(PageLayoutDetector.showsEmptyMat(photo))
+        let frame = FrameSampler.sample(photo, targetWidth: 320)
+        XCTAssertFalse(PageLayoutDetector.showsEmptyMat(inGray: GrayImage(width: frame.width, height: frame.height, data: frame.pixels)))
+        XCTAssertEqual(CapturePipeline(dewarper: nil).makePages(from: photo, mode: .auto, byAuto: true).pages.count, 1)
     }
 
     func testPageCropsKeepMarginAndOverlapTheFold() throws {

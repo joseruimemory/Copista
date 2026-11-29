@@ -31,10 +31,10 @@ import SwiftUI
 /// | Colour | On panel | On plate | On face | Use |
 /// |---|---|---|---|---|
 /// | `ink` 2E2C24 | 11.8 | 11.3 | 12.3 | text |
-/// | `lightText` A6491B | 4.8 | 4.6 | 5.0 | orange as small text |
+/// | `lightText` A8452F | 4.8 | 4.6 | 5.0 | orange as small text |
 /// | `done` 736B1E | 4.6 | 4.4 | 4.8 | "done" |
 /// | `inkSecondary` 85837A | 3.2 | 3.1 | 3.3 | supporting text (as in My Bright Shadow, below 4.5 for small text; kept by choice) |
-/// | `light` E07743 | 2.5 | 2.4 | 2.6 | lights, icons, the shutter: never small text on the panel |
+/// | `light` E37355 | 2.5 | 2.4 | 2.6 | lights, icons, the shutter: never small text on the panel |
 /// | `inkMuted` 9E9C92 | 2.3 | 2.2 | 2.4 | printed labels at rest, meant to be dim |
 /// | `pencil` 3B78B4 | 3.9 | 3.7 | | the column grid only |
 ///
@@ -42,7 +42,12 @@ import SwiftUI
 ///
 /// On the glass (1A1917), where only the "camera is off" message is written: `light` 5.9, `glassInk` (F2F0E8)
 /// 15.4, `glassLabel` (B7B5AB) 8.5, `pencil` 3.8.
-/// Dark appearance: `ink` 12.6, `inkSecondary` 6.3, `lightText` (the orange itself) 5.2, `done` 6.5 on its panel.
+/// Dark appearance: `ink` 12.6, `inkSecondary` 6.3, `lightText` (the orange itself) 5.1, `done` 6.5 on its panel.
+///
+/// The orange since 0.2.2 (variant D, as in My Bright Shadow): the light E37355 (was E07743), the Ghost World
+/// palette's F48466 saturated to the lightness and chroma of the old one, only the hue turned 9° towards red; its top
+/// EA9680 (was E89972); the orange as text A8452F (was A6491B), in the new hue with the same contrasts. The contrasts
+/// above, recomputed for the new values, did not move at one decimal, but the dark panel's 5.2, now 5.1.
 enum Palette {
     // MARK: The panel
 
@@ -74,14 +79,14 @@ enum Palette {
 
     // MARK: The light
 
-    /// The one light: the shutter, the selection, the outline of the pages (#E07743). It does not follow the
+    /// The one light: the shutter, the selection, the outline of the pages (#E37355). It does not follow the
     /// system's accent colour, which turns grey when the window is not active: the outline of the pages must
     /// always be easy to see.
-    static let light = Color.p3(0xE07743)
-    /// The top of the shutter's dome, the light lit from above: the orange with a quarter of white (#E89972).
-    static let lightTop = Color.p3(0xE89972)
-    /// The orange as small text on the panel (#A6491B, 4.6:1); the orange itself in dark appearance.
-    static let lightText = Color.adaptive(light: 0xA6491B, dark: 0xE07743)
+    static let light = Color.p3(0xE37355)
+    /// The top of the shutter's dome, the light lit from above: the orange with a quarter of white (#EA9680).
+    static let lightTop = Color.p3(0xEA9680)
+    /// The orange as small text on the panel (#A8452F, 4.6:1); the orange itself in dark appearance.
+    static let lightText = Color.adaptive(light: 0xA8452F, dark: 0xE37355)
     /// Done, saved: olive (#736B1E). Only to confirm that something was done.
     static let done = Color.adaptive(light: 0x736B1E, dark: 0xB5AB48)
 

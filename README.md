@@ -6,7 +6,7 @@ the untouched photograph next to the pages it made. Old books never have to be p
 
 It was made for the Biblioteca Hortícola, a digital library of old Portuguese gardening books.
 
-**Status: early, and iterating.** Version 0.2.1 is the first public release: it is in use on real books, but
+**Status: early, and iterating.** Copista has been public since version 0.2.1: it is in use on real books, but
 expect rough edges and changes from one version to the next.
 
 *Leia em português: [LEIA-ME.md](LEIA-ME.md).*
@@ -17,11 +17,16 @@ expect rough edges and changes from one version to the next.
   Class) document camera: it starts the first USB camera that is not Apple's by itself (never an iPhone or a
   virtual camera), and any other camera the Mac sees can be chosen in the camera menu.
 - **Automatic capture** (or manual, with Space): after the page has been turned and has stayed still for a
-  moment, one picture is taken; a hand passing over the same spread does not take it again.
+  moment, one picture is taken; a hand passing over the same spread does not take it again. With the book lifted
+  away, it waits for the next one and photographs neither the empty mat nor the glass weights.
 - **Open books**: the paper is found against the dark mat, the pages are split at the fold, and each page is
   flattened with [UVDoc](https://github.com/tanguymagne/UVDoc), a small neural network running on Core ML
-  (about 0.2 s per page on an M4 Pro). The flat page keeps the scale of the photograph.
-- **Single sheets and covers** are straightened (perspective) from their outline, found with Apple Vision.
+  (about 0.2 s per page on an M4 Pro). The network sees the page alone (whatever lies past the fold, and the
+  leaves fanned out beyond the page, are painted as mat), and a page with a ruled table is then squared by its
+  rules. The flat page keeps the scale of the photograph.
+- **Single sheets and covers** are straightened (perspective) from their outline, found with Apple Vision. In a
+  book photographed open, the first and the last picture of a single page are taken as its covers, unless marked
+  otherwise.
 - **Skipped pages**: the printed page numbers are read as you go, and a warning sounds when a page seems to be
   missing.
 - **Even light**: the scanner's light is measured once on white paper, and every page comes out evenly lit.
@@ -83,12 +88,6 @@ bench of such photographs, which is not included either.
 
 `Tools/uvdoc-coreml` converts the UVDoc checkpoint to Core ML and validates the conversion against PyTorch.
 `Tools/sons` makes the app's two sounds.
-
-## Known issues
-
-- The hidden developer checks (the launch arguments `-moveCheck` and `-watchCheck`) write to the app's own
-  settings (`com.duodsgn.Copista`) instead of settings of their own. They are developer checks, which the app never
-  runs by itself; to be fixed in 0.2.2.
 
 ## Credits
 

@@ -17,7 +17,7 @@ struct ColumnGrid: View {
     static let defaultsKey = "columnGridVisible"
 
     let name: String
-    @AppStorage(ColumnGrid.defaultsKey) private var visible = false
+    @AppStorage(ColumnGrid.defaultsKey, store: CopistaDefaults.store) private var visible = false
 
     var body: some View {
         if visible {

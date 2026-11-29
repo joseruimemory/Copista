@@ -51,6 +51,37 @@ enum TestImages {
         return image
     }
 
+    /// The empty mat as an overhead scanner shows it once the book is lifted away (measured on a real frame): the
+    /// auto-exposure lifts the black mat to grey (73 at the edges), the lamp's light is a broad soft band down the middle
+    /// (to 150), and two glass weights lie at its sides. The band has no edge, the weights are round: no paper, the
+    /// empty mat, and no page made of it.
+    static func liftedMat(width w: Int = 1600, height h: Int = 1200) -> PixelImage {
+        var image = gray(width: w, height: h, value: 73)
+        for y in 0..<h {
+            for x in 0..<w {
+                // The band: a bell across, 77 levels over the mat at its middle, a third of the width wide.
+                let u = (Double(x) - Double(w) / 2) / (Double(w) / 6), v = (Double(y) - Double(h) / 2) / Double(h)
+                let level = 73 + 77 * exp(-u * u) * (1 - 0.3 * v * v)
+                let i = (y * w + x) * 4
+                image.data[i] = UInt8(level); image.data[i + 1] = UInt8(level); image.data[i + 2] = UInt8(level)
+            }
+        }
+        // The glass weights: a bright rim, the mat seen through it.
+        for cx in [Double(w) * 0.05, Double(w) * 0.95] {
+            let cy = Double(h) * 0.48, r = Double(w) * 0.06
+            for y in Int(cy - r)...Int(cy + r) {
+                for x in max(0, Int(cx - r))...min(w - 1, Int(cx + r)) {
+                    let d = hypot(Double(x) - cx, Double(y) - cy)
+                    guard d <= r else { continue }
+                    let value: UInt8 = d > r * 0.75 || d < r * 0.15 ? 235 : 60
+                    let i = (y * w + x) * 4
+                    image.data[i] = value; image.data[i + 1] = value; image.data[i + 2] = value
+                }
+            }
+        }
+        return image
+    }
+
     /// A checkerboard, useful to see resampling errors.
     static func checkerboard(width: Int, height: Int, square: Int) -> PixelImage {
         var image = gray(width: width, height: height, value: 0)

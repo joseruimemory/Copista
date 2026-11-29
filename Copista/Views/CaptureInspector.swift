@@ -43,10 +43,10 @@ struct CaptureInspector: View {
 
     // MARK: Blocks
 
-    /// The role of the capture (C1–C2) and its id (C3–C4, to the end of the column).
+    /// The role of the capture in the book (C1–C2) and its id (C3–C4, to the end of the column).
     private func header(_ record: CaptureRecord) -> some View {
         HStack(spacing: Columns.gutter) {
-            Text(roleTitle(record.role))
+            Text(roleTitle(model.manifest?.role(of: record) ?? record.role))
                 .font(Typeface.title())
                 .foregroundStyle(Palette.ink)
                 .columns(2)
@@ -122,11 +122,15 @@ struct CaptureInspector: View {
         }
     }
 
-    /// What the capture is: the full width of the four columns.
+    /// What the capture is: the full width of the four columns. The role in the book, a cover nobody marked included
+    /// (`BookManifest.assumedCovers`), with a line saying why it was taken for one; whatever is chosen here is marked
+    /// by hand, and stays.
     private func role(_ record: CaptureRecord) -> some View {
-        VStack(alignment: .leading, spacing: Space.base) {
+        let inBook = model.manifest?.role(of: record) ?? record.role
+        let assumed = model.manifest?.roleIsAssumed(record.id) ?? false
+        return VStack(alignment: .leading, spacing: Space.base) {
             PrintedLabel("Mark as", lit: true)
-            Picker("Mark as", selection: Binding(get: { record.role }, set: { model.setRole($0, for: record.id) })) {
+            Picker("Mark as", selection: Binding(get: { inBook }, set: { model.setRole($0, for: record.id) })) {
                 Text("Page").tag(PageRole.page)
                 Text("Front cover").tag(PageRole.frontCover)
                 Text("Back cover").tag(PageRole.backCover)
@@ -135,6 +139,19 @@ struct CaptureInspector: View {
             .labelsHidden()
             .tint(Palette.light)
             .columns(Columns.inspector)
+            if assumed {
+                Group {
+                    if inBook == .frontCover {
+                        Text("Taken as the front cover: the first picture, of one page, before the open book. If it is not, mark what it is.")
+                    } else {
+                        Text("Taken as the back cover: the last picture, of one page, after the open book. If it is not, mark what it is.")
+                    }
+                }
+                .font(Typeface.label())
+                .foregroundStyle(Palette.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .columns(Columns.inspector)
+            }
             CaptureNameField(record: record)
                 .columns(Columns.inspector)
         }

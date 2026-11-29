@@ -127,8 +127,38 @@ public enum PageLayoutDetector {
         public var foldLength = 0.85
         /// Minimum brightness difference between paper and background for the detection to be trusted.
         public var minimumContrast = 40.0
-        /// The mat is dark: its level at most this (the scanner's black mat reads 11 to 36 on photographs of books).
-        public var darkMat = 80.0
+        /// The smallest paper, as a fraction of the picture.
+        public var minimumArea = 0.03
+        /// The paper's level is measured on the lightest part of the picture, this fraction of it (the paper of a book
+        /// covers more), and the search for it starts at the mat plus `levelShare` of the way from the mat to that
+        /// level (at least 18 levels over the mat).
+        public var lightestFraction = 0.05
+        public var levelShare = 0.15
+        /// For `showsEmptyMat`: the edges of the picture are the mat when their level is at most this (the scanner's
+        /// black mat reads 11 to 36 on photographs of books at a book's exposure, 73 empty, when the scanner's
+        /// auto-exposure lifts it; a sheet or a page filling the picture, 200 and more). Mid-grey: a black mat, at any
+        /// exposure the scanner chooses for it, is darker.
+        public var emptyMatEdge = 128.0
+        /// For `showsEmptyMat`: anything this much lighter than the mat, with a sharp outline, and covering this much
+        /// of the picture is a book (a black cover 22 levels over the mat at a book's exposure; a booklet of 5 × 7 cm is
+        /// 2 % of the picture). The search starts 18 levels over the mat, whatever is lightest in the picture (a glass
+        /// weight's highlights), and is measured on the lightest half of that area.
+        public var emptyMatContrast = 12.0
+        public var emptyMatArea = 0.01
+        /// For `showsEmptyMat`: the paper's edge stands out from the mat by at least this, in grey levels
+        /// (`edgeStep(of:in:)`): less is the lamp's light on the empty mat (see `findPaper`).
+        public var minimumEdgeStep = 12.0
+        /// For `showsEmptyMat`: a region whose outline is soft is light on the mat, and the level is raised past it
+        /// (`findPaper`), unless, each side of its box moved in or out to where it is sharpest, at least three sides stand
+        /// out by `minimumEdgeStep` and by `minimumEdgeRatio` of the level outside them (`snappedSides`): a dark cover
+        /// lying in the lamp's light makes one soft region with that light, and its own sides are a little way from the
+        /// region's (a darkened cover of «A Horta Familiar»: 3 sides of 76 % to 276 %; the lamp's band on the empty mat
+        /// 10 % at most). Off for the cut, which keeps the first region.
+        public var raiseLevelPastSoftRegions = false
+        public var minimumEdgeRatio = 0.12
+        /// The smallest box, as a fraction of the picture, whose sides are moved to where they are sharpest (a cover of
+        /// «A Horta Familiar» is 19 %; a glass weight 1 % to 2 %; a booklet small enough is sharp without moving).
+        public var snapArea = 0.05
 
         public init() {}
     }
@@ -261,31 +291,29 @@ public enum PageLayoutDetector {
         return a..<b
     }
 
-    /// Whether the picture is the scanner's dark mat with nothing on it (otherwise the empty mat can become a page,
-    /// through Vision, and Auto photographs it as soon as it is switched on). The mat is dark along the edges of the
-    /// picture, as `findPaper` measures it, and hardly anything is lighter than it: the lightest hundredth of the picture
-    /// is less than `minimumContrast` above it. Measured on the empty mat, with the lamp's light on it: the mat at 13,
-    /// the lightest hundredth at 40; a book a fifth the size of the Cartilha on the same mat reaches 188. A picture with
-    /// no dark edges (a sheet filling it, another camera over a light table) is not an empty mat.
+    /// Whether the picture is the scanner's mat with no book on it: nothing to photograph (otherwise the empty mat can
+    /// become a page, through Vision, Auto photographs it as soon as it is switched on, and again when the book is
+    /// lifted away).
+    ///
+    /// Nothing on the mat stands out with a sharp, box-shaped outline: the search for the paper (`findPaper`) made more
+    /// sensitive, from 18 levels above the mat, down to `emptyMatContrast` and to `emptyMatArea` of the picture, finds
+    /// nothing. The lamp's light on the mat has no edge, and round things have none along the sides of a box (glass
+    /// weights holding the pages: between a box's corners, its sides run over the mat or through the glass), so neither
+    /// is a book; a black cover in the lamp's light, a dark cover at a book's exposure, a booklet of 5 × 7 cm are. An
+    /// earlier test, the lightest hundredth less than `minimumContrast` above the mat, took the glass weights'
+    /// highlights and the lamp's light, once the auto-exposure had lifted the empty mat to grey, for a book. A picture
+    /// whose edges are lighter than `emptyMatEdge` (a sheet filling it, another camera over a light table) is not the
+    /// empty mat. Measured on an empty mat: its edges at 73, the lamp's band to 150.
     public static func showsEmptyMat(inGray gray: GrayImage, options: Options = Options()) -> Bool {
-        let w = gray.width, h = gray.height
-        guard w >= 16, h >= 16 else { return false }
-        let band = max(1, min(w, h) * 3 / 100)
-        var border: [UInt8] = []
-        border.reserveCapacity(2 * band * (w + h))
-        for y in 0..<h {
-            for x in 0..<w where x < band || x >= w - band || y < band || y >= h - band { border.append(gray[x, y]) }
-        }
-        border.sort()
-        let mat = Double(border[border.count / 2])
-        var histogram = [Int](repeating: 0, count: 256)
-        for v in gray.data { histogram[Int(v)] += 1 }
-        var seen = 0, lightest = 255
-        for level in stride(from: 255, through: 0, by: -1) {
-            seen += histogram[level]
-            if seen * 100 >= gray.data.count { lightest = level; break }
-        }
-        return mat <= options.darkMat && Double(lightest) - mat < options.minimumContrast
+        guard gray.width >= 16, gray.height >= 16 else { return false }
+        guard matAndBright(gray).mat <= options.emptyMatEdge else { return false }
+        var sensitive = options
+        sensitive.minimumContrast = options.emptyMatContrast
+        sensitive.minimumArea = options.emptyMatArea
+        sensitive.lightestFraction = options.emptyMatArea / 2
+        sensitive.levelShare = 0
+        sensitive.raiseLevelPastSoftRegions = true
+        return findPaper(inGray: gray, options: sensitive) == nil
     }
 
     /// The same, on a photograph (reduced as `detect(in:)` reduces it).
@@ -422,6 +450,8 @@ public enum PageLayoutDetector {
         let inside: [Bool]
         /// The book's box, rows and columns inclusive (`layout.paper` in whole pixels).
         let x0: Int, x1: Int, y0: Int, y1: Int
+        /// How sharply its outline stands out from the mat (`edgeStep(of:in:)`), in grey levels.
+        let edgeStep: Double
         /// When something stood out beyond the book's sides (`standingOut`): its two sides, by row, and how near a
         /// side the paper's edge lies. A page then takes rows above or below the box only while its outer edge lies
         /// on the side: a glass lying over a corner, past the top or the bottom of the book, is not a cover larger
@@ -471,11 +501,41 @@ public enum PageLayoutDetector {
     }
 
     /// The paper on `gray`, with its tilt and its outline as it lies (see `detect(inGray:)`).
+    ///
+    /// For the cut (`detect`), the region found at the first level, as it always was. For the question whether there is
+    /// a book on the mat at all (`showsEmptyMat`, with `Options.raiseLevelPastSoftRegions`), its edge must also stand out
+    /// sharply from the mat (`edgeStep`, `Options.minimumEdgeStep`, or three sides once moved to where they are sharpest,
+    /// `snappedSides`). When the book is lifted away, the scanner's auto-exposure brightens the empty mat until the
+    /// lamp's light on it, a broad soft band down the middle, rises above the level, and the band passed for paper: Auto
+    /// photographed the empty mat (on such a frame the band's edge rises 5 grey levels over 2 % of the width, the edge
+    /// of a page 100 to 180). A region with a soft edge is light on the mat: the level is
+    /// raised past it, because a dark cover lying in that light makes one region with it (the cover's edge is sharp, the
+    /// band's is not), and the search goes on until the region left is too small. The cut keeps the first region: raised
+    /// past a pale book on a light surface, whose edge is soft too, the level left a strip of it (3 of 6 such books
+    /// were cut worse than in 0.2.1, one to a strip of 245 px).
     static func findPaper(inGray gray: GrayImage, options: Options) -> Paper? {
-        let w = gray.width, h = gray.height
-        guard w >= 16, h >= 16 else { return nil }
+        guard gray.width >= 16, gray.height >= 16 else { return nil }
+        let (mat, bright) = matAndBright(gray, lightest: options.lightestFraction)
+        guard bright - mat >= options.minimumContrast else { return nil }
+        var level = min(250, mat + max(18, options.levelShare * (bright - mat)))
+        let rise = max(8, 0.1 * (bright - mat))
+        while level < bright {
+            guard let found = paper(inGray: gray, level: UInt8(level), options: options) else { return nil }
+            guard options.raiseLevelPastSoftRegions else { return found }
+            if found.edgeStep >= options.minimumEdgeStep { return found }
+            // Only a large region, lighter inside than out: a glass weight at the picture's edge is small, and hollow.
+            let box = found.layout.paper
+            if box.width * box.height >= options.snapArea * Double(gray.width * gray.height), found.edgeStep > 0,
+               snappedSides(of: box, in: gray, options: options) >= 3 { return found }
+            level += rise
+        }
+        return nil
+    }
 
-        // The level of the mat: the median of a band 3 % wide along the four edges.
+    /// The level of the mat, the median of a band 3 % wide along the four edges, and the level that the lightest
+    /// part of the picture reaches (5 % of it by default).
+    static func matAndBright(_ gray: GrayImage, lightest: Double = 0.05) -> (mat: Double, bright: Double) {
+        let w = gray.width, h = gray.height
         let band = max(1, min(w, h) * 3 / 100)
         var border: [UInt8] = []
         border.reserveCapacity(2 * band * (w + h))
@@ -483,14 +543,114 @@ public enum PageLayoutDetector {
             for x in 0..<w where x < band || x >= w - band || y < band || y >= h - band { border.append(gray[x, y]) }
         }
         border.sort()
-        let mat = Double(border[border.count / 2])
         var all = gray.data
         all.sort()
-        let bright = Double(all[min(all.count - 1, all.count * 95 / 100)])
-        guard bright - mat >= options.minimumContrast else { return nil }
-        let level = UInt8(min(250, mat + max(18, 0.15 * (bright - mat))))
+        // As `count * 95 / 100` for 5 %, whatever the rounding of 0.95.
+        let index = min(all.count - 1, Int(Double(all.count) * (1 - lightest) + 1e-6))
+        return (Double(border[border.count / 2]), Double(all[index]))
+    }
 
-        // Candidate book pixels, then everything the mat cannot reach from the edges (flood fill over the mat).
+    /// How sharply the paper outlined by `corners` stands out from what is around it: along its four sides, but a tenth
+    /// at each end of each, the median of the level 1 % of the picture's width inside the side minus the level as far
+    /// outside it (points outside the picture are left out). Grey levels; about 0 when there is no edge there.
+    static func edgeStep(of corners: Quad, in gray: GrayImage) -> Double {
+        let all = sideSteps(of: corners, in: gray).flatMap { $0 }.sorted()
+        return all.isEmpty ? 0 : all[all.count / 2]
+    }
+
+    /// The same steps, side by side (top, right, bottom, left as the corners go): a side outside the picture has none.
+    static func sideSteps(of corners: Quad, in gray: GrayImage) -> [[Double]] {
+        let w = gray.width, h = gray.height
+        let k = max(2.0, (Double(w) * 0.01).rounded())
+        let p = corners.points
+        let cx = p.map { Double($0.x) }.reduce(0, +) / 4, cy = p.map { Double($0.y) }.reduce(0, +) / 4
+        var sides: [[Double]] = []
+        for i in 0..<4 {
+            var steps: [Double] = []
+            defer { sides.append(steps) }
+            let a = p[i], b = p[(i + 1) % 4]
+            let len = hypot(Double(b.x - a.x), Double(b.y - a.y))
+            guard len >= 4 else { continue }
+            // The normal of the side, pointing away from the paper's centre.
+            var nx = -Double(b.y - a.y) / len, ny = Double(b.x - a.x) / len
+            let mx = Double(a.x + b.x) / 2, my = Double(a.y + b.y) / 2
+            if nx * (mx - cx) + ny * (my - cy) < 0 { nx = -nx; ny = -ny }
+            let n = Int(len)
+            for j in (n / 10)..<max(n / 10 + 1, n - n / 10) {
+                let t = Double(j) / Double(n)
+                let x = Double(a.x) + Double(b.x - a.x) * t, y = Double(a.y) + Double(b.y - a.y) * t
+                let ix = Int((x - nx * k).rounded()), iy = Int((y - ny * k).rounded())
+                let ox = Int((x + nx * k).rounded()), oy = Int((y + ny * k).rounded())
+                guard ix >= 0, iy >= 0, ix < w, iy < h, ox >= 0, oy >= 0, ox < w, oy < h else { continue }
+                steps.append(Double(gray[ix, iy]) - Double(gray[ox, oy]))
+            }
+        }
+        return sides
+    }
+
+    /// How many sides of `box` stand out sharply once each is moved in or out, up to 30 % of the box across it, to where
+    /// its step is highest: the median, along the side but a tenth at each end, of the level 1 % of the picture's width
+    /// inside minus the level as far outside, at least `minimumEdgeStep` and `minimumEdgeRatio` of the level outside.
+    /// A side with too few points inside the picture does not count.
+    static func snappedSides(of box: CGRect, in gray: GrayImage, options: Options) -> Int {
+        let w = gray.width, h = gray.height
+        let k = max(2, Int((Double(w) * 0.01).rounded()))
+        let x0 = Int(box.minX), x1 = Int(box.maxX), y0 = Int(box.minY), y1 = Int(box.maxY)
+        guard x1 - x0 >= 8, y1 - y0 >= 8 else { return 0 }
+        // Each side: where it lies, which way is inside, what it runs along, whether it is upright, the box across it.
+        let sides: [(at: Int, inward: Int, along: ClosedRange<Int>, upright: Bool, across: Int)] = [
+            (y0, 1, x0...x1, false, y1 - y0), (x1, -1, y0...y1, true, x1 - x0),
+            (y1, -1, x0...x1, false, y1 - y0), (x0, 1, y0...y1, true, x1 - x0)]
+        var sharp = 0
+        var steps: [Double] = [], outside: [Double] = []
+        for side in sides {
+            let reach = max(3, Int(0.3 * Double(side.across)))
+            let n = side.along.count, a0 = side.along.lowerBound + n / 10, a1 = side.along.upperBound - n / 10
+            guard a1 > a0 else { continue }
+            var found = false
+            for d in -reach...reach where !found {
+                let p = side.at + d
+                steps.removeAll(keepingCapacity: true); outside.removeAll(keepingCapacity: true)
+                for t in a0...a1 {
+                    let (ix, iy, ox, oy) = side.upright ? (p + side.inward * k, t, p - side.inward * k, t)
+                        : (t, p + side.inward * k, t, p - side.inward * k)
+                    guard ix >= 0, iy >= 0, ix < w, iy < h, ox >= 0, oy >= 0, ox < w, oy < h else { continue }
+                    steps.append(Double(gray[ix, iy]) - Double(gray[ox, oy]))
+                    outside.append(Double(gray[ox, oy]))
+                }
+                guard steps.count > n / 2 else { continue }
+                steps.sort(); outside.sort()
+                let step = steps[steps.count / 2], out = outside[outside.count / 2]
+                found = step >= options.minimumEdgeStep && step >= options.minimumEdgeRatio * max(1, out)
+            }
+            if found { sharp += 1 }
+        }
+        return sharp
+    }
+
+    /// The paper the mat surrounds, with everything at or below `level` taken for the mat (see `findPaper`): the largest
+    /// region the mat does not reach. For the cut, when that region's edge is soft and a smaller one's is sharp, the
+    /// smaller one: a booklet lying beside the lamp's light, which is larger and soft (0.2.1 cut the light). When no
+    /// region is sharp, the largest, as always (a pale book on a light surface). The question whether there is a book (`Options.raiseLevelPastSoftRegions`) looks at the largest only.
+    static func paper(inGray gray: GrayImage, level: UInt8, options: Options) -> Paper? {
+        let w = gray.width, h = gray.height
+        let (labels, sizes) = regions(inGray: gray, level: level)
+        let candidates = sizes.filter { Double($0.value) / Double(w * h) > options.minimumArea }
+            .sorted { $0.value > $1.value || ($0.value == $1.value && $0.key < $1.key) }
+        guard let largest = candidates.first,
+              let first = paper(of: largest.key, size: largest.value, labels: labels, in: gray, options: options) else { return nil }
+        guard !options.raiseLevelPastSoftRegions, first.edgeStep < options.minimumEdgeStep else { return first }
+        for other in candidates.dropFirst() {
+            if let sharp = paper(of: other.key, size: other.value, labels: labels, in: gray, options: options),
+               sharp.edgeStep >= options.minimumEdgeStep { return sharp }
+        }
+        return first
+    }
+
+    /// Everything the mat cannot reach from the edges of the picture (a flood fill over what is at or below `level`),
+    /// in connected regions: each pixel's region (0 for the mat), and each region's size.
+    static func regions(inGray gray: GrayImage, level: UInt8) -> (labels: [Int32], sizes: [Int32: Int]) {
+        let w = gray.width, h = gray.height
         var reached = [Bool](repeating: false, count: w * h)
         var stack: [Int] = []
         stack.reserveCapacity(w * h / 4)
@@ -507,10 +667,9 @@ public enum PageLayoutDetector {
             if y > 0 { push(x, y - 1) }
             if y + 1 < h { push(x, y + 1) }
         }
-
-        // The largest region the mat did not reach.
         var label = [Int32](repeating: 0, count: w * h)
-        var bestLabel: Int32 = 0, bestSize = 0, current: Int32 = 0
+        var sizes: [Int32: Int] = [:]
+        var current: Int32 = 0
         for start in 0..<(w * h) where !reached[start] && label[start] == 0 {
             current += 1
             var size = 0
@@ -519,14 +678,22 @@ public enum PageLayoutDetector {
             while let i = stack.popLast() {
                 size += 1
                 let x = i % w, y = i / w
-                for (nx, ny) in [(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)] where nx >= 0 && ny >= 0 && nx < w && ny < h {
-                    let j = ny * w + nx
-                    if !reached[j] && label[j] == 0 { label[j] = current; stack.append(j) }
-                }
+                if x > 0, !reached[i - 1], label[i - 1] == 0 { label[i - 1] = current; stack.append(i - 1) }
+                if x + 1 < w, !reached[i + 1], label[i + 1] == 0 { label[i + 1] = current; stack.append(i + 1) }
+                if y > 0, !reached[i - w], label[i - w] == 0 { label[i - w] = current; stack.append(i - w) }
+                if y + 1 < h, !reached[i + w], label[i + w] == 0 { label[i + w] = current; stack.append(i + w) }
             }
-            if size > bestSize { bestSize = size; bestLabel = current }
+            sizes[current] = size
         }
-        guard bestLabel > 0, Double(bestSize) / Double(w * h) > 0.03 else { return nil }
+        return (label, sizes)
+    }
+
+    /// The paper of region `target` (`size` pixels) of `labels`: its box, tilt and outline (see `detect(inGray:)`).
+    static func paper(of target: Int32, size: Int, labels: [Int32], in gray: GrayImage, options: Options) -> Paper? {
+        let w = gray.width, h = gray.height
+        var label = labels
+        let bestLabel = target
+        var bestSize = size
 
         // Its bounding box, then the thin ends taken off. The rows of a ruler laid against its top or its bottom are
         // not paper: left out of the box and of the pages (the outline of a tilted book trims them itself).
@@ -634,8 +801,9 @@ public enum PageLayoutDetector {
         }
         var inside = [Bool](repeating: false, count: w * h)
         for i in 0..<(w * h) where label[i] == bestLabel && paperRows.contains(i / w) { inside[i] = true }
-        var found = Paper(layout: PageLayout(paper: paper, tiltDegrees: tilt, outline: outline), width: w, height: h,
-                          inside: inside, x0: x0, x1: x1, y0: y0, y1: y1)
+        let layout = PageLayout(paper: paper, tiltDegrees: tilt, outline: outline)
+        var found = Paper(layout: layout, width: w, height: h, inside: inside, x0: x0, x1: x1, y0: y0, y1: y1,
+                          edgeStep: edgeStep(of: layout.corners, in: gray))
         if let out {
             let from = paperRows.lowerBound, near = max(2, 2 * out.near)
             found.sides = ({ out.left.at($0 - from) }, { out.right.at($0 - from) }, near)

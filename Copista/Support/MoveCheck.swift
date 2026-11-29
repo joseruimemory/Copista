@@ -302,7 +302,7 @@ extension AppModel {
         freshUndo()
         openBook(at: a)
         let aDates0 = dates(a), bDates0 = dates(b)
-        let pagesA = shown().filter { id in manifest?.captures.first { $0.id == id }?.role == .page }
+        let pagesA = shown().filter { id in manifest?.role(of: id) == .page }
         guard pagesA.count >= 3 else {
             say(false, "B «antes» devia ter três páginas: \(pagesA)")
             return finishCheck(lines, folder)
@@ -339,7 +339,7 @@ extension AppModel {
         // The two that once failed, alone: reorder, move, ⌘Z twice; and the redo of a move keeps the rest.
         freshUndo()
         let order0 = dates(a)
-        let pagesNow = shown().filter { id in manifest?.captures.first { $0.id == id }?.role == .page }
+        let pagesNow = shown().filter { id in manifest?.role(of: id) == .page }
         _ = await act { place(pagesNow[2], atRunPosition: 0, undoManager: undo) }
         _ = await act({ transfer(pagesNow[2], toBookAt: b, undoManager: undo) }, until: { !ids(a).contains(pagesNow[2]) })
         await undoStep()
@@ -637,7 +637,7 @@ extension AppModel {
             return moved
         }
         _ = scroll
-        if let some = sources().first(where: { entry in manifest.captures.first { $0.id == entry.key }?.role == .page }) {
+        if let some = sources().first(where: { entry in manifest.role(of: entry.key) == .page }) {
             let v = some.value, p = point(v, 0.5)
             selectedCaptureID = nil
             v.mouseDown(with: mouse(.leftMouseDown, p))

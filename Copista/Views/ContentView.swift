@@ -58,11 +58,15 @@ private struct CheckWindowHider: NSViewRepresentable {
             super.viewDidMoveToWindow()
             guard let window else { return }
             Self.hide(window)
-            // SwiftUI sizes and places the window after it has its content: hidden again then.
+            // SwiftUI sizes and places the window after it has its content: hidden again then, and once more when the
+            // scene has settled (in case it names the frame to keep again).
             DispatchQueue.main.async { Self.hide(window) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { Self.hide(window) }
         }
 
         static func hide(_ window: NSWindow) {
+            // Nothing of the window is kept for the next launch (its frame and the sidebar: `CheckIsolation`).
+            window.isRestorable = false
             window.alphaValue = 0
             window.hasShadow = false
             window.ignoresMouseEvents = true
@@ -74,10 +78,38 @@ private struct CheckWindowHider: NSViewRepresentable {
     }
 }
 
+/// In a check, AppKit keeps nothing in the app's own defaults, which are the user's when the check runs under Copista's
+/// identifier: the window's frame («NSWindow Frame main») and the sidebar's width («NSSplitView Subview Frames main,
+/// SidebarNavigationSplitView») are saved by AppKit itself, under the names SwiftUI gives the window and its split view,
+/// and setting those names to nothing on the hidden window, after SwiftUI had given them, does not stop the sidebar's
+/// width from being saved. So, from the launch of a check (`AppDelegate`), the setters of both names keep nothing: no
+/// window and no split view of the check has a name to be saved under. In use, nothing changes.
+enum CheckIsolation {
+    static func install() {
+        exchange(NSSplitView.self, #selector(setter: NSSplitView.autosaveName), #selector(NSSplitView.copistaCheckAutosaveName(_:)))
+        exchange(NSWindow.self, #selector(NSWindow.setFrameAutosaveName(_:)), #selector(NSWindow.copistaCheckFrameAutosaveName(_:)))
+    }
+
+    private static func exchange(_ type: AnyClass, _ original: Selector, _ replacement: Selector) {
+        guard let a = class_getInstanceMethod(type, original), let b = class_getInstanceMethod(type, replacement) else { return }
+        method_exchangeImplementations(a, b)
+    }
+}
+
+extension NSSplitView {
+    /// After `CheckIsolation.install`, the setter of `autosaveName`: always nothing (this calls the original setter).
+    @objc fileprivate func copistaCheckAutosaveName(_ name: String?) { copistaCheckAutosaveName(nil) }
+}
+
+extension NSWindow {
+    /// After `CheckIsolation.install`, `setFrameAutosaveName(_:)`: always nothing (this calls the original).
+    @objc fileprivate func copistaCheckFrameAutosaveName(_ name: String) -> Bool { copistaCheckFrameAutosaveName("") }
+}
+
 /// TEMPORARY: a switch for the column grid in the toolbar, while the design is being worked on. The permanent place
 /// is the Dev menu (⌃⌘G); remove this when the design is settled.
 struct ColumnGridToolbarToggle: ToolbarContent {
-    @AppStorage(ColumnGrid.defaultsKey) private var visible = false
+    @AppStorage(ColumnGrid.defaultsKey, store: CopistaDefaults.store) private var visible = false
 
     var body: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {

@@ -5,7 +5,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     /// The tab last shown, kept so that the settings open where they were left.
-    @AppStorage("settingsTab") private var tab = "general"
+    @AppStorage("settingsTab", store: CopistaDefaults.store) private var tab = "general"
     /// The tabs there are: a tab kept from before that is no longer one opens General.
     private static let tabs: Set<String> = ["general", "capture", "scale"]
 

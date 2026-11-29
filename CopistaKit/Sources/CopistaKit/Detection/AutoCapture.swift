@@ -181,6 +181,9 @@ public enum AutoCaptureState: Equatable, Sendable {
     case moving
     /// The scene is still; `progress` goes from 0 to 1 while the capture waits.
     case settling(progress: Double)
+    /// There is no book on the mat (it was lifted away): nothing is photographed until one is laid on it and is still
+    /// (otherwise Auto photographs the empty mat unless it is switched off by hand).
+    case waitingForBook
 }
 
 public struct AutoCaptureDecision: Equatable, Sendable {
@@ -194,20 +197,25 @@ public struct AutoCaptureDecision: Equatable, Sendable {
     public var emptyMat = false
 }
 
-/// What the camera's owner (`FrameHub`) knows of a frame besides its motion, asked for only when a still scene is about
-/// to be photographed.
+/// What the camera's owner (`FrameHub`) knows of a frame besides its motion.
 public struct StillScene {
     /// The paper, as fractions of the frame's width and height, if it was found.
     public var paper: CGRect?
-    /// The frame shows the scanner's mat with nothing on it: nothing to photograph (otherwise Auto
-    /// photographs the empty mat as soon as it is switched on).
+    /// The scanner's mat with no book on it, as last measured (twice a second): what the state shows
+    /// (`AutoCaptureState.waitingForBook`).
     public var emptyMat = false
+    /// The same, measured on this very frame, asked for only when a still scene is about to be photographed: the
+    /// measurement of `emptyMat` may be up to half a second old, from before the book was laid down. Without it,
+    /// `emptyMat` decides.
+    public var emptyMatNow: (() -> Bool)?
     /// The frame sampled `PageMatch.detailWidth` wide, for «Only new pages». Without it, the analysis frame is used.
     public var detail: (() -> AnalysisFrame?)?
 
-    public init(paper: CGRect? = nil, emptyMat: Bool = false, detail: (() -> AnalysisFrame?)? = nil) {
+    public init(paper: CGRect? = nil, emptyMat: Bool = false, emptyMatNow: (() -> Bool)? = nil,
+                detail: (() -> AnalysisFrame?)? = nil) {
         self.paper = paper
         self.emptyMat = emptyMat
+        self.emptyMatNow = emptyMatNow
         self.detail = detail
     }
 }
@@ -263,8 +271,10 @@ public struct AutoCaptureDetector: Sendable {
             stillSince = nil
             return AutoCaptureDecision(state: armed ? .moving : .idle, shouldCapture: false, movingFraction: moving)
         }
+        // A still scene with no book on the mat: Auto stays on, and waits for one.
+        let rest: AutoCaptureState = scene.emptyMat ? .waitingForBook : .idle
         guard armed else {
-            return AutoCaptureDecision(state: .idle, shouldCapture: false, movingFraction: moving)
+            return AutoCaptureDecision(state: rest, shouldCapture: false, movingFraction: moving)
         }
         let since = stillSince ?? time
         stillSince = since
@@ -272,8 +282,10 @@ public struct AutoCaptureDetector: Sendable {
         if elapsed >= config.stillSeconds, time - lastCaptureTime >= config.minimumInterval {
             armed = false
             stillSince = nil
-            if scene.emptyMat {
-                return AutoCaptureDecision(state: .idle, shouldCapture: false, movingFraction: moving, emptyMat: true)
+            if scene.emptyMatNow?() ?? scene.emptyMat {
+                // Nothing to photograph. The book laid down next moves the scene, which arms the capture again.
+                return AutoCaptureDecision(state: .waitingForBook, shouldCapture: false, movingFraction: moving,
+                                           emptyMat: true)
             }
             let detail = scene.detail?()
             if isSamePage(frame, detail: detail, paper: scene.paper) {
@@ -285,6 +297,9 @@ public struct AutoCaptureDetector: Sendable {
             reference = frame
             referenceDetail = detail
             return AutoCaptureDecision(state: .idle, shouldCapture: true, movingFraction: moving)
+        }
+        if scene.emptyMat {
+            return AutoCaptureDecision(state: .waitingForBook, shouldCapture: false, movingFraction: moving)
         }
         return AutoCaptureDecision(state: .settling(progress: min(1, elapsed / max(0.001, config.stillSeconds))),
                                    shouldCapture: false, movingFraction: moving)
@@ -315,6 +330,10 @@ public struct AutoCaptureDetector: Sendable {
                 from: reference.coarse(config.duplicateCoarse), threshold: config.duplicatePixelThreshold,
                 maxShift: config.duplicateShift) < config.duplicateFraction
         }
+        // No outline of the paper (a cover too dark for it): the whole picture would be compared, mostly mat and glass
+        // weights, which look alike from one book to the next (a very dark cover would be taken for the page before).
+        // Then it is a new page: a missed page is worse than a repeated one.
+        guard paper != nil else { return false }
         let (scene, last) = if let detail, let referenceDetail, detail.width == referenceDetail.width,
                                 detail.height == referenceDetail.height { (detail, referenceDetail) } else { (frame, reference) }
         // Too little on the page to tell (blank paper): a new page, since a missed page is worse than a repeated one.

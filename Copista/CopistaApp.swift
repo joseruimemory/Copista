@@ -172,7 +172,7 @@ func resizeMainWindow(to sheet: CGSize) {
 /// Find Previous). The title reads the same user-defaults key as the grid, so it always says what a click does.
 struct DevCommands: Commands {
     let model: AppModel
-    @AppStorage(ColumnGrid.defaultsKey) private var gridVisible = false
+    @AppStorage(ColumnGrid.defaultsKey, store: CopistaDefaults.store) private var gridVisible = false
 
     var body: some Commands {
         CommandMenu("Dev") {
@@ -190,19 +190,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor
     func applicationWillTerminate(_ notification: Notification) {
         Self.model?.detachPaperLight()
+        // A check keeps nothing (`CopistaDefaults`).
+        CopistaDefaults.forgetCheck()
     }
 
     /// In a check (`-moveCheck`): no Dock icon and no menu bar of its own, never in front of the user's apps.
     @MainActor
     func applicationWillFinishLaunching(_ notification: Notification) {
-        if AppModel.isCheck { NSApp.setActivationPolicy(.accessory) }
+        if AppModel.isCheck {
+            NSApp.setActivationPolicy(.accessory)
+            CheckIsolation.install()
+        }
     }
 
     @MainActor
     func applicationDidFinishLaunching(_ notification: Notification) {
         if AppModel.isCheck { NSApp.hide(nil) }
         // For checks: `-checkAppearance dark` (or light) shows the app in that appearance whatever the system's.
-        switch UserDefaults.standard.string(forKey: "checkAppearance") {
+        switch CopistaDefaults.store.string(forKey: "checkAppearance") {
         case "dark"?: NSApp.appearance = NSAppearance(named: .darkAqua)
         case "light"?: NSApp.appearance = NSAppearance(named: .aqua)
         default: break

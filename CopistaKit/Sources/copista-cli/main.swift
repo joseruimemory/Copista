@@ -110,7 +110,11 @@ copista-cli <command>
   classify BOOK...                          what the automatic mode decides for each photograph of the books
   dewarp PAGE OUT [--bilinear]              flatten one page crop with UVDoc
   process PHOTO... --book FOLDER [--mode auto|spread|single|raw] [--title T] [--role page|frontCover|backCover]
-                                            add photographs to a book (created if needed)
+                                            add photographs to a book (created if needed); --role marks what they
+                                            are, as by hand
+  roles BOOK [--capture ID --set page|frontCover|backCover]
+                                            what each capture is in the book: marked, or a cover assumed from its
+                                            place; with --set, mark one by hand, as in the inspector
   simulate FOLDER --book FOLDER [--seconds N] [--hold S]
                                             play the pictures of a folder as a scanner, with automatic capture
   reprocess BOOK [--capture ID] [--mode auto|spread|single|raw]
@@ -224,8 +228,9 @@ case "classify":
         let url = URL(fileURLWithPath: path)
         do {
             if let book = try? Book.open(url) {
-                for record in book.manifest.captures {
-                    let label = "\(book.folder.lastPathComponent) \(record.id) \(record.role.rawValue), taken as \(record.mode.rawValue)"
+                let manifest = book.manifest
+                for record in manifest.captures {
+                    let label = "\(book.folder.lastPathComponent) \(record.id) \(manifest.role(of: record).rawValue), taken as \(record.mode.rawValue)"
                     try classify(book.url(for: record.original), label: label)
                 }
             } else {
@@ -263,12 +268,38 @@ case "process":
             let photo = try ImageFiles.loadPixels(URL(fileURLWithPath: path))
             let started = Date()
             let record = try pipeline.add(photo: photo, to: book, mode: mode, role: role)
+            // A role asked for is a role marked: `--role page` keeps a first picture of one page from being taken for
+            // the cover (`BookManifest.assumedCovers`).
+            if args.options["role"] != nil { try book.setRole(role, forCapture: record.id) }
             print(String(format: "%@  (%.2f s)", describe(record), Date().timeIntervalSince(started)))
         } catch {
             fail("\(path): \(error.localizedDescription)")
         }
     }
     print("book: \(book.folder.path) — \(book.manifest.pageCount) pages")
+
+case "roles":
+    // One line per capture, in the order of the book (covers first and last): its id, its shape, its role in the book,
+    // and whether that role was marked or is assumed from its place; the export, the strip and the warning of skipped
+    // pages go by the same roles (`BookManifest.role(of:)`).
+    guard let bookPath = args.positional.first else { fail("roles needs a book folder") }
+    do {
+        let book = try Book.open(URL(fileURLWithPath: bookPath))
+        if let text = args.options["set"] {
+            guard let id = args.options["capture"], let role = PageRole(rawValue: text) else {
+                fail("roles --set needs --capture ID and page, frontCover or backCover")
+            }
+            try book.setRole(role, forCapture: id)
+        }
+        let manifest = book.manifest
+        var seen = Set<String>()
+        for entry in manifest.orderedPages where seen.insert(entry.capture.id).inserted {
+            let how = manifest.roleIsAssumed(entry.capture.id) ? "assumed from its place" : entry.capture.roleIsGiven ? "marked" : "-"
+            print("\(entry.capture.id)\t\(entry.capture.mode.rawValue)\t\(entry.role.rawValue)\t\(how)")
+        }
+    } catch {
+        fail(error.localizedDescription)
+    }
 
 case "simulate":
     guard let folder = args.positional.first, let bookPath = args.options["book"] else {
@@ -287,7 +318,7 @@ case "simulate":
         Task {
             do {
                 let photo = try await hub.captureStill()
-                let record = try pipeline.add(photo: photo, to: book, mode: .spread)
+                let record = try pipeline.add(photo: photo, to: book, mode: .spread, byAuto: true)
                 print("auto: " + describe(record))
             } catch {
                 print("auto capture failed: \(error.localizedDescription)")

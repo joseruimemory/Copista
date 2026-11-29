@@ -41,9 +41,10 @@ struct PageStrip: View {
     private var items: [Item] {
         guard let manifest = model.manifest, let book = model.book else { return [] }
         var number = 0
+        // By the role in the book: a cover nobody marked is labelled as one (`BookManifest.assumedCovers`).
         return manifest.orderedPages.map { entry in
             let label: String
-            switch entry.capture.role {
+            switch entry.role {
             case .frontCover: label = String(localized: "Cover")
             case .backCover: label = String(localized: "Back")
             case .page:
@@ -56,7 +57,7 @@ struct PageStrip: View {
             } else if let glare = entry.page.glare, glare > 0.02 {
                 warning = String(localized: "Reflections on the page.")
             }
-            return Item(id: entry.page.id, captureID: entry.capture.id, role: entry.capture.role,
+            return Item(id: entry.page.id, captureID: entry.capture.id, role: entry.role,
                         url: book.url(for: entry.page.file), label: label, warning: warning)
         }
     }

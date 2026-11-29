@@ -140,7 +140,11 @@ public final class FrameHub: @unchecked Sendable {
         if let analysis, frame.time - lastLayoutTime >= 0.5 {
             lastLayoutTime = frame.time
             let gray = GrayImage(width: analysis.width, height: analysis.height, data: analysis.pixels)
-            if let found = PageLayoutDetector.detect(inGray: gray, expectGutter: true) {
+            // The empty mat first: on it the lamp's light can pass for paper, and nothing is outlined or measured.
+            if PageLayoutDetector.showsEmptyMat(inGray: gray) {
+                freshLayout = .some(nil)
+                freshEmptyMat = true
+            } else if let found = PageLayoutDetector.detect(inGray: gray, expectGutter: true) {
                 let fw = Double(analysis.width), fh = Double(analysis.height)
                 let p = found.paper
                 freshLayout = .some(PageLayout(
@@ -150,7 +154,7 @@ public final class FrameHub: @unchecked Sendable {
                 freshEmptyMat = false
             } else {
                 freshLayout = .some(nil)
-                freshEmptyMat = PageLayoutDetector.showsEmptyMat(inGray: gray)
+                freshEmptyMat = false
             }
         }
         lock.lock()
@@ -172,7 +176,11 @@ public final class FrameHub: @unchecked Sendable {
             // At the moment of deciding, what the hub knows of the page: where the paper is, and the frame sampled
             // finely for «Only new pages» (a pass over the whole picture, so only then).
             let pixelBuffer = frame.pixelBuffer
-            let scene = StillScene(paper: lastLayout?.paper, emptyMat: lastEmptyMat, detail: {
+            let scene = StillScene(paper: lastLayout?.paper, emptyMat: lastEmptyMat, emptyMatNow: {
+                // On this very frame: the last measurement may be from before the book was laid down or lifted away.
+                PageLayoutDetector.showsEmptyMat(inGray: GrayImage(width: analysis.width, height: analysis.height,
+                                                                   data: analysis.pixels))
+            }, detail: {
                 FrameSampler.sample(pixelBuffer, targetWidth: PageMatch.detailWidth)
             })
             decision = detector.ingest(analysis, at: frame.time, scene: scene)

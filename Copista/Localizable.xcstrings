@@ -313,6 +313,16 @@
         }
       }
     },
+    "Auto is on: it takes a picture when a book or a page lies still on the mat": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Auto continua ligado: fotografa quando pousares um livro ou uma folha no tapete e não mexeres"
+          }
+        }
+      }
+    },
     "Automatic": {
       "localizations": {
         "pt-PT": {
@@ -1931,6 +1941,26 @@
         }
       }
     },
+    "Taken as the back cover: the last picture, of one page, after the open book. If it is not, mark what it is.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tida como contracapa: é a última fotografia, de uma só página, depois do livro aberto. Se não for, marca o que é."
+          }
+        }
+      }
+    },
+    "Taken as the front cover: the first picture, of one page, before the open book. If it is not, mark what it is.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tida como capa: é a primeira fotografia, de uma só página, antes do livro aberto. Se não for, marca o que é."
+          }
+        }
+      }
+    },
     "The UVDoc model gave an unexpected answer.": {
       "localizations": {
         "pt-PT": {
@@ -2505,6 +2535,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esperar"
+          }
+        }
+      }
+    },
+    "Waiting for the book": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À espera do livro"
           }
         }
       }

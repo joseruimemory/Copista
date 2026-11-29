@@ -218,8 +218,15 @@ public final class Book: @unchecked Sendable {
         }
     }
 
+    /// Marks what a capture is, by hand (the inspector, the strip's menu, `copista-cli roles --set`): it is never taken
+    /// for a cover it was not marked as again (`BookManifest.assumedCovers`), and a cover marked anywhere in the book
+    /// stops a cover of its kind being assumed.
     public func setRole(_ role: PageRole, forCapture id: String) throws {
-        try commit { manifest in manifest.captures[try Self.index(of: id, in: manifest)].role = role }
+        try commit { manifest in
+            let i = try Self.index(of: id, in: manifest)
+            manifest.captures[i].role = role
+            manifest.captures[i].roleSetByHand = true
+        }
     }
 
     /// Names a capture, or takes its name away (`nil` or blank).

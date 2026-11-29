@@ -71,10 +71,12 @@ public final class CapturePipeline: @unchecked Sendable {
         light?.correct(photo, turnedBy: degrees) ?? photo
     }
 
-    /// What the empty mat gives: no page, and the note that no book was found (otherwise Vision can make a page of
-    /// the empty mat). The photograph is still kept with the capture.
-    static func nothingOnTheMat() -> Pages {
-        Pages(pages: [], layout: nil, quad: nil, engine: "none", notes: ["page-not-found"])
+    /// What the empty mat gives (otherwise Vision can make a page of the empty mat): to a picture Auto took, no page,
+    /// and the note that no book was found; to a picture taken by hand, the photograph kept whole, with the same note.
+    /// A picture taken by hand is never thrown away for showing no book: the empty-mat test can be wrong (a very dark
+    /// cover taken for the empty mat would lose a shot that could have been made a page of).
+    static func nothingOnTheMat(_ photo: PixelImage, byAuto: Bool) -> Pages {
+        Pages(pages: byAuto ? [] : [(photo, .single)], layout: nil, quad: nil, engine: "none", notes: ["page-not-found"])
     }
 
     /// Below this tilt, in degrees, an open book is cut as it lies.
@@ -89,11 +91,11 @@ public final class CapturePipeline: @unchecked Sendable {
         return CaptureMode.automatic(for: PageLayoutDetector.detect(in: photo, expectGutter: true))
     }
 
-    /// Automatic detection.
-    public func makePages(from photo: PixelImage, mode: CaptureMode) -> Pages {
+    /// Automatic detection. `byAuto`: the picture was taken by Auto (see `nothingOnTheMat`).
+    public func makePages(from photo: PixelImage, mode: CaptureMode, byAuto: Bool = false) -> Pages {
         switch mode {
         case .auto:
-            return makePages(from: photo, mode: resolve(.auto, for: photo))
+            return makePages(from: photo, mode: resolve(.auto, for: photo), byAuto: byAuto)
 
         case .raw:
             // As it is: the scanner's light taken off, nothing cut, nothing levelled.
@@ -105,12 +107,13 @@ public final class CapturePipeline: @unchecked Sendable {
             // used as they are: snapping them (QuadRefiner) pulled the left side onto the cover's printed frame, a dark
             // line some 70 pixels in, and the edge cleaning that follows takes off any mat left. Vision is only the fallback where no mat surrounds the paper: twice on the
             // Cartilha cover it put the left side some 50 pixels inside the paper.
+            // The empty mat first: the lamp's light on it can pass for paper.
+            if PageLayoutDetector.showsEmptyMat(photo) { return Self.nothingOnTheMat(photo, byAuto: byAuto) }
             let light = lightMap(for: photo)
             if let layout = PageLayoutDetector.detect(in: photo, expectGutter: false),
                let cg = pixels(photo, light).makeCGImage() {
                 return single(photo: photo, cgImage: cg, quad: layout.corners, light: light)
             }
-            if PageLayoutDetector.showsEmptyMat(photo) { return Self.nothingOnTheMat() }
             if let cg = photo.makeCGImage(), let found = FlatRectifier.detectQuad(in: cg) {
                 let source = light == nil ? cg : (pixels(photo, light).makeCGImage() ?? cg)
                 return single(photo: photo, cgImage: source, quad: QuadRefiner.refine(found, in: photo), light: light)
@@ -124,8 +127,8 @@ public final class CapturePipeline: @unchecked Sendable {
             return Pages(pages: [(photo, .single)], layout: nil, quad: nil, engine: "none", notes: ["page-not-found"])
 
         case .spread:
+            if PageLayoutDetector.showsEmptyMat(photo) { return Self.nothingOnTheMat(photo, byAuto: byAuto) }
             guard let layout = PageLayoutDetector.detect(in: photo, expectGutter: true) else {
-                if PageLayoutDetector.showsEmptyMat(photo) { return Self.nothingOnTheMat() }
                 return Pages(pages: [(photo, .single)], layout: nil, quad: nil, engine: "none", notes: ["page-not-found"])
             }
             // A book lying tilted is turned straight first, so that the cuts and the fold are straight too, and
@@ -199,10 +202,18 @@ public final class CapturePipeline: @unchecked Sendable {
         var notes: [String] = []
         var engine = "none"
         var out: [(PixelImage, PageSide)] = []
-        for (crop, side) in [(left, PageSide.left), (right, PageSide.right)] {
+        let fold = layout.fold
+        for (crop, rect, side) in [(left, crops.left, PageSide.left), (right, crops.right, PageSide.right)] {
             if let dewarper {
                 do {
-                    out.append((finish(try dewarper.dewarp(crop), side: side, light: light), side))
+                    // The dewarper sees the page alone, so that the edges it finds are the page's own: the other page
+                    // painted as mat past the fold (FoldMask: the corner at the spine was pulled in, and the page came
+                    // out a trapezoid), and so are the leaves fanned out beyond its outer edge (LeafFan).
+                    let alone = fold.map { FoldMask.masked(crop, side: side, fold: $0, origin: rect.origin) } ?? crop
+                    let seen = LeafFan.masked(alone, side: side)
+                    let page = finish(try dewarper.dewarp(seen), side: side, light: light)
+                    // A page with a ruled frame (a full-page table) is squared by its rules, when they are sure.
+                    out.append((RuleRectifier.rectify(page), side))
                     engine = dewarper.identifier
                     continue
                 } catch {
@@ -219,8 +230,9 @@ public final class CapturePipeline: @unchecked Sendable {
     /// Stores `photo` in the book as a new capture and writes its pages, found automatically or, with `manual`,
     /// cut where the user fixed the outline on the live picture.
     @discardableResult
+    /// `byAuto`: the picture was taken by Auto, and the empty mat gives no page (`nothingOnTheMat`).
     public func add(photo input: PixelImage, to book: Book, mode: CaptureMode, role: PageRole = .page,
-                    manual: ManualGeometry? = nil) throws -> CaptureRecord {
+                    manual: ManualGeometry? = nil, byAuto: Bool = false) throws -> CaptureRecord {
         let photo = settings.rotate180 ? input.rotated180() : input
         let id = try book.reserveCaptureID()
         let dpi = book.manifest.dpi
@@ -229,7 +241,7 @@ public final class CapturePipeline: @unchecked Sendable {
 
         // The automatic mode is decided here, and the capture records the mode that was used.
         let used = manual?.mode ?? resolve(mode, for: photo)
-        let made = manual.map { makePages(from: photo, manual: $0) } ?? makePages(from: photo, mode: used)
+        let made = manual.map { makePages(from: photo, manual: $0) } ?? makePages(from: photo, mode: used, byAuto: byAuto)
         let records = try write(made.pages, captureID: id, to: book, dpi: dpi)
         var record = CaptureRecord(
             id: id, date: Date(), mode: used, role: role, engine: made.engine, original: original,

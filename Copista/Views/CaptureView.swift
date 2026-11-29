@@ -5,7 +5,7 @@ import SwiftUI
 /// and the inspector on the right. The library is the sidebar of the window.
 struct CaptureView: View {
     @Environment(AppModel.self) private var model
-    @AppStorage("showInspector") private var showInspector = true
+    @AppStorage("showInspector", store: CopistaDefaults.store) private var showInspector = true
 
     var body: some View {
         HStack(spacing: 0) {
@@ -259,6 +259,12 @@ struct AutoStatus: View {
                     .progressViewStyle(.linear)
                     .tint(Palette.light)
                     .frame(width: Columns.column)
+            case .waitingForBook:
+                // No book on the mat: Auto stays on and photographs nothing until one is laid on it. Dim, like the
+                // other quiet states of the row: there is nothing to do but lay the book.
+                Text("Waiting for the book")
+                    .foregroundStyle(Palette.inkMuted)
+                    .help("Auto is on: it takes a picture when a book or a page lies still on the mat")
             }
         }
         .foregroundStyle(Palette.lightText)
