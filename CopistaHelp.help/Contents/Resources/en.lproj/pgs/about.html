@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="Copista, scanner, digitise, book, flatten, UVDoc, original, replaced, books folder, book.json, Trash, move to Trash, Finder, rename, saved pictures">
+    <meta name="description" content="What Copista does with each photograph, why nothing is deleted, and where the books are kept.">
+    <meta name="robots" content="index, anchors">
+    <title>What Copista is</title>
+    <link rel="stylesheet" href="../../shrd/css/help.css">
+</head>
+<body>
+<a name="copista_about"></a>
+
+<nav class="breadcrumb"><a href="../index.html">Copista Help</a> › What Copista is</nav>
+
+<h1>What Copista is</h1>
+
+<p>Copista digitises books with an overhead scanner: a document camera that the Mac sees as a camera (USB Video Class). You lay the book open under the camera and take the picture; Copista finds the paper, splits the two pages at the fold and flattens the curve near the spine. Old books never have to be pressed flat.</p>
+
+<h2>What it makes of each photograph</h2>
+<ul>
+    <li>It keeps the original photograph, as it came from the camera (turned upside down, if you asked for that in Settings), and never changes it.</li>
+    <li>It makes the pages from it: two for an open book, one for a cover or a loose sheet, or the whole photograph in the <span class="bt">Whole photo</span> mode.</li>
+    <li>It flattens the pages of an open book with UVDoc, a small neural network that runs on the Mac itself; a cover or a loose sheet is straightened from its four corners. There is nothing to choose: Copista always does this itself.</li>
+</ul>
+
+<h2>Nothing is deleted</h2>
+<p>When you retake a picture, make it again or remove it from the book, the old files go to the book's <code>replaced</code> folder, never to the Trash. Only a photograph moved to another scan leaves its files here in the Trash, once they are copied into the other scan (see <a href="arrange.html">Ordering, marking and removing</a>).</p>
+
+<h2>Where the books are kept</h2>
+<p>Each book is a folder inside the books folder. By default, that is the <code>Copista</code> folder in your Pictures folder; you change it in <span class="menu">Copista › Settings… › General › Books folder</span>. With no book open, the window says where it is (“Books are kept in …”).</p>
+
+<pre>my-book/
+  book.json    the title, the scale, and every photograph with its pages, in the book's order
+  originals/   c0001.jpg, c0002.jpg…   the original photographs
+  pages/       c0001-L.jpg, c0001-R.jpg, c0002.jpg…   the pages
+  replaced/    whatever was retaken, made again or removed</pre>
+
+<p>The list of books follows the Finder: a folder you add to the books folder, rename, or take out of it appears in the list or leaves it by itself, a moment later. To throw away the open scan, use <span class="menu">File › Move to Trash</span>, or the list's shortcut menu; it goes to the Trash, and ⌘Z (<span class="menu">Edit › Undo</span>) brings it back, open, even with the Settings in front. It has no keyboard shortcut, so that it is not pressed by mistake.</p>
+<a name="copista_scan_moved"></a>
+<p>If you rename, move or throw away in the Finder the scan that is open, Copista closes it and the status row says “The scan was moved or deleted outside Copista.” A picture being made at that moment is not lost: it goes to the scan under its new name, if it is still in the books folder; otherwise to a new scan, “<em>title</em> — saved pictures”, and the status row says where it went. The old folder is never made again. If the disk with the scans is ejected with a scan open, the status row says “The scan's disk was disconnected. The scan opens again when the disk is back.”, and when you plug it in the scan opens again, and the list follows the Finder again by itself.</p>
+
+<p>Any program can open these folders: the pages are JPEG images.</p>
+
+<h2>The window</h2>
+<ul>
+    <li>On the left, the books (<span class="impresso">Books</span>).</li>
+    <li>In the middle, the live picture: above it, the status row; below it, the bar with the orange button; at the bottom, the strip of pages.</li>
+    <li>On the right, the inspector of the chosen photograph.</li>
+</ul>
+
+<div class="seealso">
+    <h2>See also</h2>
+    <ul>
+        <li><a href="first-book.html">Your first book</a></li>
+        <li><a href="taking-pictures.html">Photographing a book</a></li>
+        <li><a href="export.html">Exporting</a></li>
+    </ul>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="take picture, photograph, mode, open book, single page, as is, orange button, shutter, space bar, fold, spine, skipped pages, page numbers, two knocks">
+    <meta name="description" content="The modes, with Automatic by default, and how to take a picture: the orange button or the Space bar.">
+    <meta name="robots" content="index, anchors">
+    <title>Photographing a book</title>
+    <link rel="stylesheet" href="../../shrd/css/help.css">
+</head>
+<body>
+<a name="copista_taking_pictures"></a>
+
+<nav class="breadcrumb"><a href="../index.html">Copista Help</a> › Photographing a book</nav>
+
+<h1>Photographing a book</h1>
+
+<p class="onde"><strong>Where:</strong> the live picture, with a book open. The controls are in the bar below the picture, with the orange button in the middle: on its left, the mode; on its right, <span class="impresso">Auto</span> and <span class="impresso">Fix</span>.</p>
+
+<h2>The modes</h2>
+<p>In the menu on the left of the orange button, choose how the photograph is turned into pages (also in the <span class="menu">Capture</span> menu, with <span class="shortcut">⌘0</span>, <span class="shortcut">⌘1</span>, <span class="shortcut">⌘2</span> and <span class="shortcut">⌘3</span>). By default, <span class="bt">Automatic</span>:</p>
+<table>
+    <tr><th>Mode</th><th>What it does</th></tr>
+    <tr><td><span class="bt">Automatic</span></td><td>Decides for each photograph: an open book when the paper lies wider than tall with the fold in the middle; otherwise a single page, such as a cover or a loose sheet. The photograph keeps the mode that was used, and the live outline shows what it is going to do.</td></tr>
+    <tr><td><span class="bt">Open book</span></td><td>Finds the paper against the dark mat, splits the two pages at the fold and flattens each one. Gives two pages, the left and the right.</td></tr>
+    <tr><td><span class="bt">Single page</span></td><td>For a cover or a loose sheet: finds its four corners and straightens it. Gives one page.</td></tr>
+    <tr><td><span class="bt">Whole photo</span></td><td>Keeps the whole photograph, without cutting or flattening it. With <span class="impresso">Fix</span> lit, it crops it to the fixed outline.</td></tr>
+</table>
+<p>If the book lies tilted, the status row says so, for example <span class="impresso">Tilted: correcting −2.3°</span>. In <span class="bt">Open book</span>, and in <span class="bt">Automatic</span> when it sees an open book, Copista turns the photograph straight before it cuts the pages, up to 15°; the original stays as it was taken. Above 15°, it says <span class="impresso">Too tilted: straighten the book</span>, and cuts it as it lies.</p>
+
+<h2>Taking the picture</h2>
+<ol>
+    <li>Lay the book open under the camera, with the fold in the middle. The grid helps you set it straight.</li>
+    <li>Look at the orange outline on the picture: that is where Copista will cut.</li>
+    <li>Click the orange button, in the middle of the bar, or press the Space bar (<span class="menu">Capture › Take Picture</span>).</li>
+</ol>
+<p>The picture flashes and, if the sound is on in Settings, you hear a tink. The pages appear in the strip below as soon as they are ready; meanwhile, you can go on taking pictures.</p>
+<p>The orange button is dimmed while the camera is off. While it takes a picture, it shows a spinning indicator and does not respond.</p>
+
+<div class="note">If Copista does not find the book in the photograph, it keeps it whole and says so: “No book was found in the picture; it was kept whole.” Fix it with <a href="fix-cut.html">Adjust Cut…</a></div>
+
+<a name="copista_skipped_pages"></a>
+<h2>Skipped pages</h2>
+<p>Right after each picture, Copista reads the numbers printed on the pages (the number only, not the text) and checks them against the pictures before. If you turned two leaves at once, the status row says, for example, “You skipped pages 4 and 5”, with two short knocks, unlike the picture's tock (heard even with the picture's sound off): go back, take the missing ones and put them in place, in the strip. If the pictures between had no readable numbers, Copista knows how many pages are missing but not which, and says, for example, “2 pages are missing between page 11 and page 16”.</p>
+<ul>
+    <li>Pages with no number (the title page, chapter openings, plates of photographs) count by their place, with the number they would have.</li>
+    <li>Copista learns the book's numbering from the numbers it reads, as you go, and assumes none: it warns only after two pictures in a row have confirmed the numbering, and a number read on one page only warns only when the next picture confirms it, as it may be misread. At the beginning of the book, if you started with the cover, followed straight away by the spreads, and the first number read comes later than the pictures allow (counting page 1 on the right of the first spread), the warning is only a suspicion: “A leaf may be missing between the cover and page 6 — check.” If any other page was photographed on its own before the numbering was confirmed (page 1, a title page), there is no suspicion, as where page 1 lies is no longer known.</li>
+    <li>Going back to take a page again gives no warning; nor does beginning in the middle of the book, or without its cover, until Copista has read the numbering.</li>
+    <li>When a page reads a number already passed, Copista compares the photograph with that of the page that has that number: if it is the same, you took it again; if not, the number is another one (a chapter’s, a 41 read as 4) and the page counts in its place. If the photographs cannot tell (a nearly blank page), the warning that follows is only a suspicion, for example “Page 13 may be missing — check.”</li>
+    <li>Covers, and pages with many numbers (an index) or numbered columns, never give a warning; nor does a table of contents with few numbers, as the next picture does not confirm it.</li>
+</ul>
+<p>Switch it off in <span class="menu">Copista › Settings… › General › Warn about skipped pages</span>.</p>
+
+<h2>Turn the page and repeat</h2>
+<p>So as not to click the button for every page, switch on <span class="impresso">Auto</span>: see <a href="auto.html">Pictures by themselves (Auto)</a>.</p>
+
+<div class="seealso">
+    <h2>See also</h2>
+    <ul>
+        <li><a href="auto.html">Pictures by themselves (Auto)</a></li>
+        <li><a href="covers.html">Covers, back covers and loose sheets</a></li>
+        <li><a href="outline.html">The grid, the outline and Fix</a></li>
+        <li><a href="pages.html">The strip and the inspector</a></li>
+    </ul>
+</div>
+
+</body>
+</html>

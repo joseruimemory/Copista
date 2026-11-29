@@ -1,0 +1,524 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1B479DB221B10ADF7F9F75CF /* CopistaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 170BD75E81AA5DFE8B9005C5 /* CopistaApp.swift */; };
+		1DF70087A3B8EB54333E9017 /* PageStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA584B6057F1C7A0FB07A5DE /* PageStrip.swift */; };
+		39F34CA2C495F071F478F7E8 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CBCF89A57464AB286628C9 /* AppModel.swift */; };
+		3C0144292BD36EBEE9139203 /* WatchCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 199D6C9E068B1335FEC865F0 /* WatchCheck.swift */; };
+		3F94EB22CE478F02E0AB1E56 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E31E19C6E05E9F3EB9E002B /* Palette.swift */; };
+		41E00834256409E77C048866 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F978DB920BA9D9472ECFD9B1 /* ContentView.swift */; };
+		44A485E3F302521CFE19A1BD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0C82296F7541098A92535201 /* Assets.xcassets */; };
+		45C266FE6942FC3F9A873018 /* MoveCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C208CA4CA6807D198446BF4 /* MoveCheck.swift */; };
+		4CAEABA92590C935BA91DD1B /* ColumnGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33072B239DFC429C1B45843B /* ColumnGrid.swift */; };
+		5D495F3306D3EADC0DF29F4E /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = C36D3FFCB0E55DD64AB2E0D6 /* Typography.swift */; };
+		7A4C51A5B656D306968AE21C /* CaptureInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38ADC977675A49706654A5DA /* CaptureInspector.swift */; };
+		7EC7C0B4E7405B3A9FE3DC84 /* Columns.swift in Sources */ = {isa = PBXBuildFile; fileRef = F66B0F9DC001D356A1EB8146 /* Columns.swift */; };
+		80730D919518956E1DA23C6A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6416E7F134D44AE394CFE313 /* Localizable.xcstrings */; };
+		828FC40CEECEFB76309164B7 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9FD3A3DE3190EE7619BFE070 /* InfoPlist.xcstrings */; };
+		86216A45D03D26FE562F8355 /* ThumbnailCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5829571361A5DB81FA034491 /* ThumbnailCache.swift */; };
+		976A8F0AAC6B205693C4A2FA /* Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89AC3664F0CA54BC95DBA65B /* Tokens.swift */; };
+		99F92959036761F7F1E74DAB /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97C8AB2988EE97F6DF719D01 /* Controls.swift */; };
+		A27833C17C93B66139BC34AC /* CopistaHelp.help in Resources */ = {isa = PBXBuildFile; fileRef = 95479668F1EE7F5964A1BBB1 /* CopistaHelp.help */; };
+		A9F4C4D09B8DC8D8040CD653 /* LiveOutlineEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75577537CAAB52423D6159F1 /* LiveOutlineEditor.swift */; };
+		B9CAF60B1FFF688FC6B42A20 /* CropEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99B36EDE11B7EB0C23955117 /* CropEditor.swift */; };
+		CED362033E66A3FDA965F14E /* Shutter.wav in Resources */ = {isa = PBXBuildFile; fileRef = 79DEAAF6D3FDBB46B8633579 /* Shutter.wav */; };
+		DFC320028F0BA4AF44884042 /* CaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEF25673A00C4F7E83117E5E /* CaptureView.swift */; };
+		E7DA9F922A58756D7ED35F89 /* LivePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = C71940C327AB5A99280E00F4 /* LivePreview.swift */; };
+		EF44AAE3028644C526A4A14B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3661184E05E235BA406BC7C5 /* SettingsView.swift */; };
+		F9C3CC250A72DB5B01B76C7C /* ErrorMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B8C93B863ADB5C78B8F2B72 /* ErrorMessages.swift */; };
+		FE25957C77819A0A5F608E2D /* CopistaKit in Frameworks */ = {isa = PBXBuildFile; productRef = E2A1717F55C6ED539E4340B1 /* CopistaKit */; };
+		FEF57DCC0CDE9E80FE681EB9 /* Skipped.wav in Resources */ = {isa = PBXBuildFile; fileRef = 9DFAC7689436E01F10A81B88 /* Skipped.wav */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0C82296F7541098A92535201 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		170BD75E81AA5DFE8B9005C5 /* CopistaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopistaApp.swift; sourceTree = "<group>"; };
+		18FEBE53F0CB4A4E533A3D45 /* CopistaKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CopistaKit; path = CopistaKit; sourceTree = SOURCE_ROOT; };
+		199D6C9E068B1335FEC865F0 /* WatchCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchCheck.swift; sourceTree = "<group>"; };
+		2B8C93B863ADB5C78B8F2B72 /* ErrorMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorMessages.swift; sourceTree = "<group>"; };
+		33072B239DFC429C1B45843B /* ColumnGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColumnGrid.swift; sourceTree = "<group>"; };
+		3661184E05E235BA406BC7C5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		38ADC977675A49706654A5DA /* CaptureInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureInspector.swift; sourceTree = "<group>"; };
+		3E31E19C6E05E9F3EB9E002B /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		5829571361A5DB81FA034491 /* ThumbnailCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailCache.swift; sourceTree = "<group>"; };
+		6416E7F134D44AE394CFE313 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		75577537CAAB52423D6159F1 /* LiveOutlineEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveOutlineEditor.swift; sourceTree = "<group>"; };
+		79DEAAF6D3FDBB46B8633579 /* Shutter.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = Shutter.wav; sourceTree = "<group>"; };
+		7C208CA4CA6807D198446BF4 /* MoveCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveCheck.swift; sourceTree = "<group>"; };
+		89AC3664F0CA54BC95DBA65B /* Tokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tokens.swift; sourceTree = "<group>"; };
+		95479668F1EE7F5964A1BBB1 /* CopistaHelp.help */ = {isa = PBXFileReference; lastKnownFileType = folder; path = CopistaHelp.help; sourceTree = SOURCE_ROOT; };
+		97C8AB2988EE97F6DF719D01 /* Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controls.swift; sourceTree = "<group>"; };
+		99B36EDE11B7EB0C23955117 /* CropEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CropEditor.swift; sourceTree = "<group>"; };
+		9B80BFA6B53D31BFA8FA0786 /* Copista.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Copista.entitlements; sourceTree = "<group>"; };
+		9DFAC7689436E01F10A81B88 /* Skipped.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = Skipped.wav; sourceTree = "<group>"; };
+		9FD3A3DE3190EE7619BFE070 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		A5AE068539068B2E2C72AB9C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C36D3FFCB0E55DD64AB2E0D6 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		C71940C327AB5A99280E00F4 /* LivePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivePreview.swift; sourceTree = "<group>"; };
+		D4CBCF89A57464AB286628C9 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		E133DAC27F1A7514DBC5FF72 /* Copista.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Copista.xcconfig; sourceTree = "<group>"; };
+		E990145EA20AE1F4A31A9668 /* Copista.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Copista.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EA584B6057F1C7A0FB07A5DE /* PageStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageStrip.swift; sourceTree = "<group>"; };
+		F66B0F9DC001D356A1EB8146 /* Columns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Columns.swift; sourceTree = "<group>"; };
+		F978DB920BA9D9472ECFD9B1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		FEF25673A00C4F7E83117E5E /* CaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4C45A55088E1088E5084716B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FE25957C77819A0A5F608E2D /* CopistaKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		082CEFE138E7AD919AF4F6C3 /* Copista */ = {
+			isa = PBXGroup;
+			children = (
+				D4CBCF89A57464AB286628C9 /* AppModel.swift */,
+				0C82296F7541098A92535201 /* Assets.xcassets */,
+				9B80BFA6B53D31BFA8FA0786 /* Copista.entitlements */,
+				170BD75E81AA5DFE8B9005C5 /* CopistaApp.swift */,
+				A5AE068539068B2E2C72AB9C /* Info.plist */,
+				9FD3A3DE3190EE7619BFE070 /* InfoPlist.xcstrings */,
+				6416E7F134D44AE394CFE313 /* Localizable.xcstrings */,
+				0E7A4BD61B77AAD95944E239 /* DesignSystem */,
+				797D411519DCA8894D216A39 /* Sounds */,
+				875A954DDE16DF109209DB24 /* Support */,
+				0FEBC500E035B18678865CAA /* Views */,
+			);
+			path = Copista;
+			sourceTree = "<group>";
+		};
+		0E7A4BD61B77AAD95944E239 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				33072B239DFC429C1B45843B /* ColumnGrid.swift */,
+				F66B0F9DC001D356A1EB8146 /* Columns.swift */,
+				97C8AB2988EE97F6DF719D01 /* Controls.swift */,
+				3E31E19C6E05E9F3EB9E002B /* Palette.swift */,
+				89AC3664F0CA54BC95DBA65B /* Tokens.swift */,
+				C36D3FFCB0E55DD64AB2E0D6 /* Typography.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		0FEBC500E035B18678865CAA /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				38ADC977675A49706654A5DA /* CaptureInspector.swift */,
+				FEF25673A00C4F7E83117E5E /* CaptureView.swift */,
+				F978DB920BA9D9472ECFD9B1 /* ContentView.swift */,
+				99B36EDE11B7EB0C23955117 /* CropEditor.swift */,
+				75577537CAAB52423D6159F1 /* LiveOutlineEditor.swift */,
+				C71940C327AB5A99280E00F4 /* LivePreview.swift */,
+				EA584B6057F1C7A0FB07A5DE /* PageStrip.swift */,
+				3661184E05E235BA406BC7C5 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		4D778C1A2D57E95FEBF8BA1A /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				18FEBE53F0CB4A4E533A3D45 /* CopistaKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		5ABD937831FDE7B12A19B6EB /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				E133DAC27F1A7514DBC5FF72 /* Copista.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		797D411519DCA8894D216A39 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				79DEAAF6D3FDBB46B8633579 /* Shutter.wav */,
+				9DFAC7689436E01F10A81B88 /* Skipped.wav */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+		875A954DDE16DF109209DB24 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				2B8C93B863ADB5C78B8F2B72 /* ErrorMessages.swift */,
+				7C208CA4CA6807D198446BF4 /* MoveCheck.swift */,
+				5829571361A5DB81FA034491 /* ThumbnailCache.swift */,
+				199D6C9E068B1335FEC865F0 /* WatchCheck.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		9840E48ABDBE78BCFED9F0E2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E990145EA20AE1F4A31A9668 /* Copista.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D9E8E242CFE881FB3BF70D1F = {
+			isa = PBXGroup;
+			children = (
+				95479668F1EE7F5964A1BBB1 /* CopistaHelp.help */,
+				5ABD937831FDE7B12A19B6EB /* Config */,
+				082CEFE138E7AD919AF4F6C3 /* Copista */,
+				4D778C1A2D57E95FEBF8BA1A /* Packages */,
+				9840E48ABDBE78BCFED9F0E2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1A50BB8D5117564AFB2110E0 /* Copista */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 592AA5FD54E30426FB5BDB32 /* Build configuration list for PBXNativeTarget "Copista" */;
+			buildPhases = (
+				A7BF016E6D8F0508897B7F5E /* Index the Help Book */,
+				598E903EE2A197A64118450F /* Sources */,
+				43CC2F1E82E93AB1818AA00A /* Resources */,
+				4C45A55088E1088E5084716B /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Copista;
+			packageProductDependencies = (
+				E2A1717F55C6ED539E4340B1 /* CopistaKit */,
+			);
+			productName = Copista;
+			productReference = E990145EA20AE1F4A31A9668 /* Copista.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		05B84B354C6BFBFE5ADB5C99 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1A50BB8D5117564AFB2110E0 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = E686376FE5440B030AA42A27 /* Build configuration list for PBXProject "Copista" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				"pt-PT",
+			);
+			mainGroup = D9E8E242CFE881FB3BF70D1F;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A9BD34EBA170D21C820FC2B6 /* XCLocalSwiftPackageReference "CopistaKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1A50BB8D5117564AFB2110E0 /* Copista */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		43CC2F1E82E93AB1818AA00A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44A485E3F302521CFE19A1BD /* Assets.xcassets in Resources */,
+				A27833C17C93B66139BC34AC /* CopistaHelp.help in Resources */,
+				828FC40CEECEFB76309164B7 /* InfoPlist.xcstrings in Resources */,
+				80730D919518956E1DA23C6A /* Localizable.xcstrings in Resources */,
+				CED362033E66A3FDA965F14E /* Shutter.wav in Resources */,
+				FEF57DCC0CDE9E80FE681EB9 /* Skipped.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A7BF016E6D8F0508897B7F5E /* Index the Help Book */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Index the Help Book";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nfor lproj in \"${SRCROOT}\"/CopistaHelp.help/Contents/Resources/*.lproj; do\n  hiutil -I lsm -Caf \"$lproj/CopistaHelp.helpindex\" \"$lproj\"\n  hiutil -I corespotlight -Caf \"$lproj/CopistaHelp.cshelpindex\" \"$lproj\"\ndone\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		598E903EE2A197A64118450F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39F34CA2C495F071F478F7E8 /* AppModel.swift in Sources */,
+				7A4C51A5B656D306968AE21C /* CaptureInspector.swift in Sources */,
+				DFC320028F0BA4AF44884042 /* CaptureView.swift in Sources */,
+				4CAEABA92590C935BA91DD1B /* ColumnGrid.swift in Sources */,
+				7EC7C0B4E7405B3A9FE3DC84 /* Columns.swift in Sources */,
+				41E00834256409E77C048866 /* ContentView.swift in Sources */,
+				99F92959036761F7F1E74DAB /* Controls.swift in Sources */,
+				1B479DB221B10ADF7F9F75CF /* CopistaApp.swift in Sources */,
+				B9CAF60B1FFF688FC6B42A20 /* CropEditor.swift in Sources */,
+				F9C3CC250A72DB5B01B76C7C /* ErrorMessages.swift in Sources */,
+				A9F4C4D09B8DC8D8040CD653 /* LiveOutlineEditor.swift in Sources */,
+				E7DA9F922A58756D7ED35F89 /* LivePreview.swift in Sources */,
+				45C266FE6942FC3F9A873018 /* MoveCheck.swift in Sources */,
+				1DF70087A3B8EB54333E9017 /* PageStrip.swift in Sources */,
+				3F94EB22CE478F02E0AB1E56 /* Palette.swift in Sources */,
+				EF44AAE3028644C526A4A14B /* SettingsView.swift in Sources */,
+				86216A45D03D26FE562F8355 /* ThumbnailCache.swift in Sources */,
+				976A8F0AAC6B205693C4A2FA /* Tokens.swift in Sources */,
+				5D495F3306D3EADC0DF29F4E /* Typography.swift in Sources */,
+				3C0144292BD36EBEE9139203 /* WatchCheck.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5CA7E25FFC9C6EC0E611C18A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E133DAC27F1A7514DBC5FF72 /* Copista.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Copista/Copista.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Copista/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.duodsgn.Copista;
+				PRODUCT_NAME = Copista;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		95FA8B5D2F6DD4F1B2403F43 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E133DAC27F1A7514DBC5FF72 /* Copista.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Copista/Copista.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Copista/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.duodsgn.Copista;
+				PRODUCT_NAME = Copista;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		B7A5807040E0FB127A97D315 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.2.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F9B6979B3BD70FD4D0F71C09 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.2.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		592AA5FD54E30426FB5BDB32 /* Build configuration list for PBXNativeTarget "Copista" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				95FA8B5D2F6DD4F1B2403F43 /* Debug */,
+				5CA7E25FFC9C6EC0E611C18A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E686376FE5440B030AA42A27 /* Build configuration list for PBXProject "Copista" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B7A5807040E0FB127A97D315 /* Debug */,
+				F9B6979B3BD70FD4D0F71C09 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A9BD34EBA170D21C820FC2B6 /* XCLocalSwiftPackageReference "CopistaKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = CopistaKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E2A1717F55C6ED539E4340B1 /* CopistaKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CopistaKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 05B84B354C6BFBFE5ADB5C99 /* Project object */;
+}

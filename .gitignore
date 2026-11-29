@@ -1,0 +1,31 @@
+# Build products
+.build/
+.build-*/
+build/
+DerivedData/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Local signing settings (team id); see Config/Local.xcconfig.example
+Config/Local.xcconfig
+
+# Local snapshots and scratch (the .bak copies made before editing, project.pbxproj.bak among them)
+.copias/
+*.bak
+*.bak_*
+.DS_Store
+
+# Python environments used by the conversion tools
+Tools/**/.venv*/
+Tools/**/__pycache__/
+Tools/**/work/
+
+# The search indexes of the Help, generated at every build (project.yml, "Index the Help Book")
+CopistaHelp.help/**/*.helpindex
+CopistaHelp.help/**/*.cshelpindex
+
+# Local notes and assistant memory stay out of the repository
+.claude/
+CLAUDE.md

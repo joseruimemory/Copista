@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="Copista, scanner, digitalizar, livro, planificar, UVDoc, original, replaced, pasta dos livros, book.json, Lixo, mover para o Lixo, Finder, mudar o nome, fotografias salvas">
+    <meta name="description" content="O que o Copista faz com cada fotografia, porque nada se apaga, e onde ficam os livros.">
+    <meta name="robots" content="index, anchors">
+    <title>O que é o Copista</title>
+    <link rel="stylesheet" href="../../shrd/css/help.css">
+</head>
+<body>
+<a name="copista_about"></a>
+
+<nav class="breadcrumb"><a href="../index.html">Ajuda do Copista</a> › O que é o Copista</nav>
+
+<h1>O que é o Copista</h1>
+
+<p>O Copista digitaliza livros com um scanner de câmara por cima: uma câmara de documentos que o Mac vê como câmara (USB Video Class). Pões o livro aberto debaixo da câmara e fotografas; o Copista encontra o papel, separa as duas páginas pela dobra e planifica a curva junto à lombada. Os livros antigos não têm de ser espalmados.</p>
+
+<h2>O que faz de cada fotografia</h2>
+<ul>
+    <li>Guarda a fotografia original, tal como saiu da câmara (virada ao contrário, se o pediste nas Definições), e nunca a altera.</li>
+    <li>Faz dela as páginas: duas, num livro aberto; uma, numa capa ou numa folha solta; ou a fotografia inteira, no modo <span class="bt">Fotografia completa</span>.</li>
+    <li>Planifica as páginas de um livro aberto com o UVDoc, uma pequena rede neuronal que corre no próprio Mac; uma capa ou uma folha solta é endireitada pelos quatro cantos. Não há nada para escolher: o Copista faz isto sempre sozinho.</li>
+</ul>
+
+<h2>Nada se apaga</h2>
+<p>Quando refazes uma fotografia, a tratas de novo ou a retiras do livro, os ficheiros antigos vão para a pasta <code>replaced</code> do livro, nunca para o Lixo. Só uma fotografia que passas para outra digitalização deixa os ficheiros daqui no Lixo, depois de copiados para a outra (ver <a href="arrange.html">Ordenar, marcar e retirar</a>).</p>
+
+<h2>Onde ficam os livros</h2>
+<p>Cada livro é uma pasta dentro da pasta dos livros. Por omissão, é a pasta <code>Copista</code> dentro da tua pasta Imagens; muda-se em <span class="menu">Copista › Definições… › Geral › Pasta dos livros</span>. Sem nenhum livro aberto, a janela diz onde ela está («Os livros ficam em …»).</p>
+
+<pre>o-meu-livro/
+  book.json    o título, a escala, e cada fotografia com as suas páginas, pela ordem do livro
+  originals/   c0001.jpg, c0002.jpg…   as fotografias originais
+  pages/       c0001-L.jpg, c0001-R.jpg, c0002.jpg…   as páginas
+  replaced/    o que foi refeito, tratado de novo ou retirado</pre>
+
+<p>A lista dos livros acompanha o Finder: uma pasta que juntas, mudas de nome ou tiras da pasta dos livros aparece ou sai da lista sozinha, um instante depois. Para deitar fora a digitalização aberta, usa <span class="menu">Ficheiro › Mover para o Lixo</span>, ou o botão direito na lista; vai para o Lixo, e ⌘Z (<span class="menu">Edição › Desfazer</span>) trá-la de volta, aberta, mesmo com as Definições à frente. Não tem atalho de teclado, para não se carregar nele sem querer.</p>
+<a name="copista_scan_moved"></a>
+<p>Se mudares o nome, moveres ou deitares fora no Finder a digitalização que está aberta, o Copista fecha-a e a linha de estado diz «A digitalização foi movida ou apagada fora do Copista.» Uma fotografia que estivesse a ser tratada nesse momento não se perde: vai para a digitalização com o nome novo, se ela continuar na pasta dos livros; senão, para uma digitalização nova, «<em>título</em> — fotografias salvas», e a linha de estado diz onde ficou. A pasta antiga nunca é criada outra vez. Se o disco das digitalizações for ejectado com uma digitalização aberta, a linha de estado diz «O disco da digitalização foi desligado. Ela volta a abrir quando o ligares outra vez.», e quando o ligas ela volta a abrir, e a lista volta a acompanhar o Finder sozinha.</p>
+
+<p>Qualquer programa abre estas pastas: as páginas são imagens JPEG.</p>
+
+<h2>A janela</h2>
+<ul>
+    <li>À esquerda, os livros (<span class="impresso">Livros</span>).</li>
+    <li>Ao meio, a imagem ao vivo: por cima, a linha de estado; por baixo, a barra com o botão laranja; em baixo, a tira das páginas.</li>
+    <li>À direita, o inspector da fotografia escolhida.</li>
+</ul>
+
+<div class="seealso">
+    <h2>Consulta também</h2>
+    <ul>
+        <li><a href="first-book.html">O primeiro livro</a></li>
+        <li><a href="taking-pictures.html">Fotografar um livro</a></li>
+        <li><a href="export.html">Exportar</a></li>
+    </ul>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+import CoreGraphics
+import Foundation
+
+/// How a capture is turned into pages.
+public enum CaptureMode: String, Codable, CaseIterable, Sendable {
+    /// Decided for each photograph: an open book or a single page (see `automatic(paper:gutterX:)`). A capture
+    /// records the mode that was used, never this one.
+    case auto
+    /// An open book: two pages, split at the gutter and flattened.
+    case spread
+    /// One flat sheet or a cover: straightened (perspective only).
+    case single
+    /// Keep the photograph as it is.
+    case raw
+
+    /// What the automatic mode makes of a photograph, from the paper found in it and its fold (in pixels): an open
+    /// book when the paper lies wider than tall and the fold is near its middle, one page otherwise (a flat sheet,
+    /// a cover). An open book of portrait pages is about 1.4 times wider than tall; a cover, about 0.7.
+    public static func automatic(paper: CGRect, gutterX: Double?) -> CaptureMode {
+        guard let gutterX, paper.width > 0, paper.height > 0 else { return .single }
+        let lying = paper.width / paper.height >= 1.15
+        let foldInTheMiddle = abs(gutterX - paper.midX) <= 0.15 * paper.width
+        return lying && foldInTheMiddle ? .spread : .single
+    }
+
+    /// The same, for a layout in pixels.
+    public static func automatic(for layout: PageLayout?) -> CaptureMode {
+        guard let layout else { return .single }
+        return automatic(paper: layout.paper, gutterX: layout.gutterX)
+    }
+}
+
+/// What a capture is in the book. Covers are placed first and last when exporting.
+public enum PageRole: String, Codable, CaseIterable, Sendable {
+    case page
+    case frontCover
+    case backCover
+}
+
+public enum PageSide: String, Codable, Sendable {
+    case left
+    case right
+    case single
+}
+
+/// One processed page on disk.
+public struct PageRecord: Codable, Identifiable, Equatable, Sendable {
+    /// For example "c0007-L".
+    public var id: String
+    /// Path relative to the book folder.
+    public var file: String
+    public var side: PageSide
+    public var width: Int
+    public var height: Int
+    /// Variance of the Laplacian of the page (higher is sharper); compare within one book.
+    public var sharpness: Double?
+    /// Fraction of blown-out pixels (reflections).
+    public var glare: Double?
+    /// The page number printed on the page, if it was read.
+    public var printedNumber: String?
+    /// Every number Vision read standing alone in the page's top and bottom bands (`PrintedNumbers.read`), most likely
+    /// first: what the warning of skipped pages works on (the chosen number alone lost a reading, and gave «Faltam 2
+    /// páginas entre a 29 e a 34» where all the numbers read gave «Saltaste as páginas 30 e 31»). Only numbers; the
+    /// text of the page is not kept.
+    public var printedCandidates: [Int]?
+
+    public init(id: String, file: String, side: PageSide, width: Int, height: Int,
+                sharpness: Double? = nil, glare: Double? = nil, printedNumber: String? = nil) {
+        self.id = id
+        self.file = file
+        self.side = side
+        self.width = width
+        self.height = height
+        self.sharpness = sharpness
+        self.glare = glare
+        self.printedNumber = printedNumber
+    }
+}
+
+/// One photograph and the pages made from it.
+public struct CaptureRecord: Codable, Identifiable, Equatable, Sendable {
+    /// For example "c0007". Never reused within a book.
+    public var id: String
+    public var date: Date
+    public var mode: CaptureMode
+    public var role: PageRole
+    /// What produced the pages: "uvdoc", "vision", "crop", "none", or another program's name (`addExternal`).
+    public var engine: String
+    /// Path of the untouched photograph, relative to the book folder.
+    public var original: String
+    public var originalWidth: Int
+    public var originalHeight: Int
+    /// Where the paper and the gutter were found.
+    public var layout: PageLayout?
+    /// The outline of a single sheet or cover that was straightened, in pixels of the photograph.
+    public var quad: Quad?
+    /// True when the cut was adjusted by hand (the automatic detection is then not run again on reprocessing).
+    public var manual: Bool?
+    /// Extra files kept with the capture (for example a second image another program made with it), relative paths.
+    public var extras: [String]?
+    /// Things worth telling the user about this capture (for example that the gutter was not found).
+    public var notes: [String]?
+    /// A name given by hand (the spine, a loose sheet): on export to a folder, the file is named after it instead of
+    /// a page number. The order in the book and in the PDF does not change.
+    public var name: String?
+    /// The degrees the photograph was turned back by before an open book was cut, when it lay tilted; the untouched
+    /// photograph stays as it was taken.
+    public var straightenedDegrees: Double?
+    public var pages: [PageRecord]
+
+    public init(id: String, date: Date, mode: CaptureMode, role: PageRole, engine: String, original: String,
+                originalWidth: Int, originalHeight: Int, layout: PageLayout? = nil, extras: [String]? = nil,
+                notes: [String]? = nil, pages: [PageRecord]) {
+        self.id = id
+        self.date = date
+        self.mode = mode
+        self.role = role
+        self.engine = engine
+        self.original = original
+        self.originalWidth = originalWidth
+        self.originalHeight = originalHeight
+        self.layout = layout
+        self.extras = extras
+        self.notes = notes
+        self.pages = pages
+    }
+}
+
+/// A cut set by hand in the crop editor, in pixels of the photograph.
+public enum ManualGeometry: Codable, Equatable, Sendable {
+    /// An open book: the paper's bounding box and the fold.
+    case spread(paper: CGRect, gutterX: Double)
+    /// A single sheet or a cover: its four corners (straightened by perspective).
+    case single(quad: Quad)
+    /// The photograph cropped to a rectangle.
+    case raw(crop: CGRect)
+
+    public var mode: CaptureMode {
+        switch self {
+        case .spread: return .spread
+        case .single: return .single
+        case .raw: return .raw
+        }
+    }
+
+    /// The cut for a photograph of the given size, from an outline given in fractions of the picture (as the live
+    /// view keeps it): the paper's box and fold for an open book, its corners for a single page, the box otherwise.
+    public static func fromNormalized(_ layout: PageLayout, mode: CaptureMode, width: Int, height: Int) -> ManualGeometry {
+        let w = Double(width), h = Double(height), p = layout.paper
+        let box = CGRect(x: p.minX * w, y: p.minY * h, width: p.width * w, height: p.height * h)
+        let used = mode == .auto ? CaptureMode.automatic(paper: box, gutterX: layout.gutterX.map { $0 * w }) : mode
+        switch used {
+        case .spread, .auto: return .spread(paper: box, gutterX: (layout.gutterX ?? p.midX) * w)
+        case .single: return .single(quad: Quad(rect: box))
+        case .raw: return .raw(crop: box)
+        }
+    }
+}
+
+/// The contents of `book.json`.
+public struct BookManifest: Codable, Equatable, Sendable {
+    public static let currentFormatVersion = 1
+
+    public var formatVersion: Int
+    /// Who the book is, for what is kept about it outside its folder (the comparisons of its pages, `PageLikeness`): a
+    /// UUID, made with the book and kept when it is renamed or moved; given to older books the first time the app needs
+    /// it (`Book.identity`). The date it was made could not serve: the file keeps it to the second, and two books made
+    /// in one second shared it.
+    public var id: String?
+    public var title: String
+    public var created: Date
+    public var modified: Date
+    /// Name and version of the application that wrote the file.
+    public var application: String
+    /// Pixels per inch of the photographs, when the scale has been calibrated.
+    public var dpi: Double?
+    /// The number the next capture will get.
+    public var nextCaptureNumber: Int
+    /// Captures in reading order.
+    public var captures: [CaptureRecord]
+
+    public init(title: String, application: String) {
+        self.formatVersion = Self.currentFormatVersion
+        self.id = UUID().uuidString
+        self.title = title
+        self.created = Date()
+        self.modified = Date()
+        self.application = application
+        self.dpi = nil
+        self.nextCaptureNumber = 1
+        self.captures = []
+    }
+
+    /// Pages in the order they are exported: front cover, pages in capture order (left before right), back cover.
+    public var orderedPages: [(capture: CaptureRecord, page: PageRecord)] {
+        let front = captures.filter { $0.role == .frontCover }
+        let inside = captures.filter { $0.role == .page }
+        let back = captures.filter { $0.role == .backCover }
+        return (front + inside + back).flatMap { capture in capture.pages.map { (capture, $0) } }
+    }
+
+    public var pageCount: Int { captures.reduce(0) { $0 + $1.pages.count } }
+
+    // MARK: - Order
+
+    /// The captures that share the role of capture `id`, in reading order: the run of the strip it can be moved in.
+    /// The front covers come first and the back covers last by their role, wherever they are in `captures`, so a
+    /// page moves among the pages, and a cover among the covers of its kind. Empty when `id` is not in the book.
+    public func run(of id: String) -> [CaptureRecord] {
+        guard let role = captures.first(where: { $0.id == id })?.role else { return [] }
+        return captures.filter { $0.role == role }
+    }
+
+    /// The captures in reading order after capture `id` is moved to `position` in its run (0 is the first of its role;
+    /// beyond the ends, the end). The captures of the other roles keep their places. Nil when `id` is not in the book.
+    public func capturesMoving(_ id: String, toRunPosition position: Int) -> [CaptureRecord]? {
+        guard let index = captures.firstIndex(where: { $0.id == id }) else { return nil }
+        var rest = captures
+        let record = rest.remove(at: index)
+        let others = rest.filter { $0.role == record.role }
+        guard let last = others.last else { return captures }
+        let target = max(0, min(others.count, position))
+        if target < others.count, let before = rest.firstIndex(where: { $0.id == others[target].id }) {
+            rest.insert(record, at: before)
+        } else if let after = rest.firstIndex(where: { $0.id == last.id }) {
+            rest.insert(record, at: after + 1)
+        }
+        return rest
+    }
+}

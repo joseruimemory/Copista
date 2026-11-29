@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="problem, error, no camera, camera off, camera frozen, try again, permission, privacy, book not found, scanner button, not flattening, simulator, weights, glass weights, glass, hand">
+    <meta name="description" content="What to do when there is no picture, when the camera stops after another program, and other warnings.">
+    <meta name="robots" content="index, anchors">
+    <title>When something goes wrong</title>
+    <link rel="stylesheet" href="../../shrd/css/help.css">
+</head>
+<body>
+<a name="copista_problems"></a>
+
+<nav class="breadcrumb"><a href="../index.html">Copista Help</a> › When something goes wrong</nav>
+
+<h1>When something goes wrong</h1>
+
+<a name="copista_no_camera"></a>
+<h2>There is no live picture</h2>
+<p>The place of the picture says why:</p>
+<ul>
+    <li>“The scanner is not connected.”: connect the scanner to the Mac. The picture appears by itself, with nothing to click. Copista opens without it, and starts no other camera in its place.</li>
+    <li>“The camera is off.”: click <span class="bt">Start Camera</span>. With no camera at all on the Mac, it says “No camera is connected.”</li>
+    <li>“The camera is not connected.”, with <span class="bt">Try again</span>: the camera you chose in the camera menu, one that is not the scanner, is not connected to the Mac. Connect it and click <span class="bt">Try again</span>, or choose another one.</li>
+    <li>“The camera was disconnected.”, with <span class="bt">Try again</span>: that camera’s cable came out while it was working, and <span class="impresso">Auto</span> switched off. With the scanner, it says “The scanner is not connected.” instead, and the scanner comes back by itself when you connect it.</li>
+    <li>“Copista is not allowed to use the camera: …”: macOS does not let Copista use the camera. In <span class="menu">System Settings › Privacy &amp; Security › Camera</span>, switch Copista on, then click <span class="bt">Try again</span>.</li>
+</ul>
+<p>Problems of the camera are always shown here, in the place of the picture, or on the status row above it, and never in a separate window. Windows with <span class="bt">OK</span> are kept for what you did that did not work, such as exporting or opening a book.</p>
+
+<a name="copista_camera_after_other"></a>
+<h2>The camera stops after another program</h2>
+<p>Some scanners can be used by only one program at a time. If another program takes the scanner for itself (the scanner maker's own software, for example), Copista's live picture freezes and the orange button takes no picture: after 8 seconds, the status row says “The camera did not deliver a picture in time.”</p>
+<ol>
+    <li>Quit the other program, so that it lets go of the scanner.</li>
+    <li>In the camera menu, click <span class="bt">Stop Camera</span> and then <span class="bt">Start Camera</span>. A new connection works at once.</li>
+</ol>
+
+<h2>The book was not found in the photograph</h2>
+<p>On the status row, “No book was found in the picture; it was kept whole.”: Copista did not see the paper against the dark mat (too little contrast, or the book outside the picture). Fix that photograph with <a href="fix-cut.html">Adjust Cut…</a>; for the next ones, centre the book or use <a href="outline.html">Fix</a>.</p>
+
+<a name="copista_glass_weights"></a>
+<h2>Weights on the pages</h2>
+<p>You can hold the pages down with glass weights, or with your hand, on the margins or beside the book: what sticks out beyond the book's sides does not count as paper, and the fold and the tilt are measured on the book itself. Where a weight lies on a margin, it shows on the page as it is. In scans made before 27 November 2026 with glass weights, some pages may have the fold in the wrong place: <span class="menu">Capture › Make All Pages Again</span> makes them again from the original photographs.</p>
+
+<h2>The scanner's button did nothing</h2>
+<p>The scanner's own button does not work with Copista yet: take the picture with the orange button, the Space bar or <span class="impresso">Auto</span>.</p>
+
+<h2>The pages are not flat</h2>
+<p>If the status row says <span class="impresso">Not flattening</span>, UVDoc is not in this build of Copista, or did not open: hold the pointer over the label to see why. The pages are split, but not flattened.</p>
+
+<h2>The pages are darker at the edges, or greenish</h2>
+<p>The scanner's light has not been calibrated yet, or <strong>Correct the light and the colour</strong> is off: see <a href="light.html">Light and colour</a>. For pages already made, <span class="menu">Capture › Make All Pages Again</span>.</p>
+
+<h2>The simulated scanner does not start</h2>
+<ul>
+    <li>“Choose a folder of pictures for the simulator in Settings.”: in <span class="menu">Settings › Capture</span>, <span class="bt">Choose Folder of Pictures…</span></li>
+    <li>“The simulator folder has no pictures.”: the folder needs photographs in JPEG, PNG, TIFF or HEIC.</li>
+</ul>
+
+<div class="seealso">
+    <h2>See also</h2>
+    <ul>
+        <li><a href="first-book.html">Your first book</a> — choosing the camera</li>
+    </ul>
+</div>
+
+</body>
+</html>

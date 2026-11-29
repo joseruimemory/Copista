@@ -1,0 +1,2614 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ could not be created.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível criar %@."
+          }
+        }
+      }
+    },
+    "%@ pixels per inch": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pixels por polegada"
+          }
+        }
+      }
+    },
+    "%@ pixels per inch; the camera is %@° off straight down.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pixels por polegada; a câmara está %@° fora da vertical."
+          }
+        }
+      }
+    },
+    "%@ s": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ s"
+          }
+        }
+      }
+    },
+    "%@ — saved pictures": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — fotografias salvas"
+          }
+        }
+      }
+    },
+    "%lld pages": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld páginas"
+          }
+        }
+      }
+    },
+    "%lld pages are missing between page %lld and page %lld": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltam %1$lld páginas entre a %2$lld e a %3$lld"
+          }
+        }
+      }
+    },
+    "%lld pages may be missing between page %lld and page %lld — check.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podem faltar %1$lld páginas entre a %2$lld e a %3$lld — confirma."
+          }
+        }
+      }
+    },
+    "%lld pages may be missing between the cover and page %lld — check.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podem faltar %1$lld páginas entre a capa e a página %2$lld — confirma."
+          }
+        }
+      }
+    },
+    "%lld pages moved to “%@”": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld páginas passaram para «%@»"
+          }
+        }
+      }
+    },
+    "%lld pages moved to “%@”; the empty scan went to the Trash.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld páginas passaram para «%@»; a digitalização vazia foi para o Lixo."
+          }
+        }
+      }
+    },
+    "1 page": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 página"
+          }
+        }
+      }
+    },
+    "1 page moved to “%@”": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 página passou para «%@»"
+          }
+        }
+      }
+    },
+    "1 page moved to “%@”; the empty scan went to the Trash.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 página passou para «%@»; a digitalização vazia foi para o Lixo."
+          }
+        }
+      }
+    },
+    "A folder for it is made in %@.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "É criada uma pasta para ele em %@."
+          }
+        }
+      }
+    },
+    "A leaf may be missing between the cover and page %lld — check.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pode faltar uma dupla entre a capa e a página %lld — confirma."
+          }
+        }
+      }
+    },
+    "A page may be missing between page %lld and page %lld — check.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pode faltar uma página entre a %1$lld e a %2$lld — confirma."
+          }
+        }
+      }
+    },
+    "A page may be missing between the cover and page %lld — check.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pode faltar uma página entre a capa e a página %lld — confirma."
+          }
+        }
+      }
+    },
+    "A picture is already being taken.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já se está a tirar uma fotografia."
+          }
+        }
+      }
+    },
+    "A3 Sheet": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folha A3"
+          }
+        }
+      }
+    },
+    "A4 Sheet": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folha A4"
+          }
+        }
+      }
+    },
+    "Above 15° Copista does not turn the photograph; lay the book straighter": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acima de 15° o Copista não roda a fotografia; põe o original mais direito"
+          }
+        }
+      }
+    },
+    "Adjust Cut…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustar o corte…"
+          }
+        }
+      }
+    },
+    "Adjust the Cut": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustar o corte"
+          }
+        }
+      }
+    },
+    "After each picture, Copista reads the page numbers and says if pages were skipped, with two short knocks, even with the picture's sound off.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depois de cada fotografia, o Copista lê os números das páginas e diz se saltaste alguma, com dois toques curtos, mesmo com o som da fotografia desligado."
+          }
+        }
+      }
+    },
+    "Apply": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicar"
+          }
+        }
+      }
+    },
+    "As Is": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whole Photo"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografia Completa"
+          }
+        }
+      }
+    },
+    "As is": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whole photo"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografia completa"
+          }
+        }
+      }
+    },
+    "At every movement": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cada movimento"
+          }
+        }
+      }
+    },
+    "Auto": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto"
+          }
+        }
+      }
+    },
+    "Automatic": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automático"
+          }
+        }
+      }
+    },
+    "Automatic Capture": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografia automática"
+          }
+        }
+      }
+    },
+    "Automatic capture": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografia automática"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contracapa"
+          }
+        }
+      }
+    },
+    "Back cover": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contracapa"
+          }
+        }
+      }
+    },
+    "Books": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scans"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digitalizações"
+          }
+        }
+      }
+    },
+    "Books are kept in %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scans are kept in %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As digitalizações ficam em %@"
+          }
+        }
+      }
+    },
+    "Books folder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scans folder"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasta das digitalizações"
+          }
+        }
+      }
+    },
+    "Calibrate the Light": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calibrar a luz"
+          }
+        }
+      }
+    },
+    "Calibrated on %@: the light on the paper varied %@; corrected, %@.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calibrada a %@: a luz no papel variava %@; corrigida, %@."
+          }
+        }
+      }
+    },
+    "Calibrated: the next pictures come out with the light corrected. For the ones taken before, use Capture › Make All Pages Again.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calibrada: as próximas fotografias saem com a luz corrigida. Para as que tiraste antes, usa Captura › Tratar de novo todas as páginas."
+          }
+        }
+      }
+    },
+    "Calibrating…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A calibrar…"
+          }
+        }
+      }
+    },
+    "Camera": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Câmara"
+          }
+        }
+      }
+    },
+    "Camera off": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Câmara desligada"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Cancel retake": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não refazer"
+          }
+        }
+      }
+    },
+    "Capture": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captura"
+          }
+        }
+      }
+    },
+    "Choose": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher"
+          }
+        }
+      }
+    },
+    "Choose Folder of Pictures…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher pasta de imagens…"
+          }
+        }
+      }
+    },
+    "Choose a folder of pictures for the simulator in Settings.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolhe uma pasta de imagens para o simulador, nas Definições."
+          }
+        }
+      }
+    },
+    "Choose the camera": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher a câmara"
+          }
+        }
+      }
+    },
+    "Choose…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher…"
+          }
+        }
+      }
+    },
+    "Columns": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colunas"
+          }
+        }
+      }
+    },
+    "Compares the page with the last picture, letter by letter, and skips it if it is the same one, so you can straighten the book.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compara a página com a última fotografia, letra a letra, e salta-a se for a mesma, para poderes ajeitar o livro."
+          }
+        }
+      }
+    },
+    "Connect it to the Mac and the picture appears here by itself.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liga-o ao Mac e a imagem aparece aqui sozinha."
+          }
+        }
+      }
+    },
+    "Connect the scanner to the Mac. The picture appears by itself.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liga o scanner ao Mac. A imagem aparece sozinha."
+          }
+        }
+      }
+    },
+    "Copista": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copista"
+          }
+        }
+      }
+    },
+    "Copista flattens the pages with UVDoc": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Copista planifica as páginas com o UVDoc"
+          }
+        }
+      }
+    },
+    "Copista is not allowed to use the camera: allow it in System Settings › Privacy & Security › Camera.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Copista não tem autorização para usar a câmara: autoriza-o em Definições do Sistema › Privacidade e segurança › Câmara."
+          }
+        }
+      }
+    },
+    "Copista sets the scanner's picture by the light on the paper, not on the black mat, so that light covers do not come out burnt. Off, the picture is the scanner's own.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Copista acerta a imagem do scanner pela luz do papel, e não pelo tapete preto, para as capas claras não saírem queimadas. Desligado, a imagem é a do scanner."
+          }
+        }
+      }
+    },
+    "Correct the light and the colour": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrigir a luz e a cor"
+          }
+        }
+      }
+    },
+    "Cover": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capa"
+          }
+        }
+      }
+    },
+    "Cover the mat with white paper (two A4 sheets side by side are enough) and press.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cobre o tapete com papel branco (chegam duas folhas A4 lado a lado) e carrega."
+          }
+        }
+      }
+    },
+    "Create": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Criar"
+          }
+        }
+      }
+    },
+    "Detect Again": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detectar de novo"
+          }
+        }
+      }
+    },
+    "Dev": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dev"
+          }
+        }
+      }
+    },
+    "Double-click to open": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clica duas vezes para abrir"
+          }
+        }
+      }
+    },
+    "Drag each corner to a corner of the page; it is straightened from them.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrasta cada canto para um canto da página; é endireitada a partir deles."
+          }
+        }
+      }
+    },
+    "Drag the corners to choose what to keep.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrasta os cantos para escolher o que fica."
+          }
+        }
+      }
+    },
+    "Drag the corners to the edges of the paper and the round handle to the fold between the pages.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrasta os cantos para os bordos do papel e a pega redonda para a dobra entre as páginas."
+          }
+        }
+      }
+    },
+    "Drag to a corner of the paper": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrasta para um canto do papel"
+          }
+        }
+      }
+    },
+    "Drag to the fold between the pages": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrasta para a dobra entre as páginas"
+          }
+        }
+      }
+    },
+    "Each page is evened out by its own paper, with the paper at the same level on every page. Calibrate the light to take away the colour of the scanner's lamps too.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada página fica com a luz por igual, acertada pelo seu próprio papel, e com o papel ao mesmo nível em todas. Calibra a luz para tirar também a cor das lâmpadas do scanner."
+          }
+        }
+      }
+    },
+    "Each page is evened out by the scanner's light and by its own paper, without the colour of its lamps. The untouched photographs stay as they were taken.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada página fica com a luz por igual, acertada pela luz do scanner e pelo seu próprio papel, sem a cor das lâmpadas. As fotografias originais ficam como foram tiradas."
+          }
+        }
+      }
+    },
+    "Earlier pages": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Páginas anteriores"
+          }
+        }
+      }
+    },
+    "Export": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar"
+          }
+        }
+      }
+    },
+    "Export Pages to Folder…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar páginas para uma pasta…"
+          }
+        }
+      }
+    },
+    "Export as PDF…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar em PDF…"
+          }
+        }
+      }
+    },
+    "File › Export as PDF when you are done.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ficheiro › Exportar em PDF quando acabares."
+          }
+        }
+      }
+    },
+    "Fix": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixar"
+          }
+        }
+      }
+    },
+    "Fix the outline and adjust it by hand; every picture is then cut there": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixar o contorno e ajustá-lo à mão; todas as fotografias passam a ser cortadas aí"
+          }
+        }
+      }
+    },
+    "Flattening failed for a page.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A planificação falhou numa página."
+          }
+        }
+      }
+    },
+    "Forget the hand-made cut and find the pages automatically": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esquecer o corte feito à mão e encontrar as páginas automaticamente"
+          }
+        }
+      }
+    },
+    "Front cover": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capa"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geral"
+          }
+        }
+      }
+    },
+    "Grain": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grão"
+          }
+        }
+      }
+    },
+    "Grid": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grelha"
+          }
+        }
+      }
+    },
+    "Hide Column Grid": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esconder a grelha das colunas"
+          }
+        }
+      }
+    },
+    "Hold still": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não mexas"
+          }
+        }
+      }
+    },
+    "How the picture is turned into pages": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como a fotografia se transforma em páginas"
+          }
+        }
+      }
+    },
+    "Inspector": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspector"
+          }
+        }
+      }
+    },
+    "Keep the untouched photographs as PNG (lossless, about six times larger)": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar as fotografias originais em PNG (sem perdas, cerca de seis vezes maiores)"
+          }
+        }
+      }
+    },
+    "Later pages": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Páginas seguintes"
+          }
+        }
+      }
+    },
+    "Lay an A4 sheet flat under the scanner, away from the book, and measure. The scale is written into every page so that PDFs come out at the real size of the book.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Põe uma folha A4 bem plana debaixo do scanner, longe do original, e mede. A escala fica escrita em cada página, para que os PDF saiam com o tamanho real do original."
+          }
+        }
+      }
+    },
+    "Least": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mínimo"
+          }
+        }
+      }
+    },
+    "Less": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menos"
+          }
+        }
+      }
+    },
+    "Make Again": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tratar de novo"
+          }
+        }
+      }
+    },
+    "Make Again As": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tratar de novo como"
+          }
+        }
+      }
+    },
+    "Make All Pages Again": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tratar de novo todas as páginas"
+          }
+        }
+      }
+    },
+    "Mark As": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar como"
+          }
+        }
+      }
+    },
+    "Mark as": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar como"
+          }
+        }
+      }
+    },
+    "Measure the light on the paper": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medir a luz no papel"
+          }
+        }
+      }
+    },
+    "Measure with an A4 Sheet": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medir com uma folha A4"
+          }
+        }
+      }
+    },
+    "Measuring…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A medir…"
+          }
+        }
+      }
+    },
+    "Mode": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo"
+          }
+        }
+      }
+    },
+    "More in the Help (⌘?).": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais pormenores na Ajuda (⌘?)."
+          }
+        }
+      }
+    },
+    "Move Left": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover para a esquerda"
+          }
+        }
+      }
+    },
+    "Move Right": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover para a direita"
+          }
+        }
+      }
+    },
+    "Move earlier": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passar para trás"
+          }
+        }
+      }
+    },
+    "Move later": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passar para a frente"
+          }
+        }
+      }
+    },
+    "Move the corners and the fold by hand": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover os cantos e a dobra à mão"
+          }
+        }
+      }
+    },
+    "Move to Another Scan": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover para outra digitalização"
+          }
+        }
+      }
+    },
+    "Move to Trash": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover para o Lixo"
+          }
+        }
+      }
+    },
+    "Move to “%@”": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover para «%@»"
+          }
+        }
+      }
+    },
+    "Moving and stopping takes a picture of whatever is there. Suits any book; straightening the book takes it again.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mexer e parar fotografa o que lá estiver. Serve para qualquer livro; ajeitar o livro fotografa-o outra vez."
+          }
+        }
+      }
+    },
+    "Moving…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A mexer…"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome"
+          }
+        }
+      }
+    },
+    "Name for the export (optional: spine, loose sheet…)": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome para a exportação (opcional: lombada, folha solta…)"
+          }
+        }
+      }
+    },
+    "New": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nova"
+          }
+        }
+      }
+    },
+    "New Book": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Scan"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nova digitalização"
+          }
+        }
+      }
+    },
+    "New Book, and give it a title.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Scan, and give it a title."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nova digitalização, e dá-lhe um título."
+          }
+        }
+      }
+    },
+    "New Book…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Scan…"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nova digitalização…"
+          }
+        }
+      }
+    },
+    "No A4 sheet was found. Start the camera, put the sheet flat on a dark background and try again.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não se encontrou nenhuma folha A4. Liga a câmara, põe a folha plana sobre um fundo escuro e tenta de novo."
+          }
+        }
+      }
+    },
+    "No book was found in the picture.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não se encontrou nenhuma página na fotografia."
+          }
+        }
+      }
+    },
+    "No book was found in the picture; it was kept whole.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não se encontrou nenhuma página na fotografia; ficou inteira."
+          }
+        }
+      }
+    },
+    "No camera is connected.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há nenhuma câmara ligada."
+          }
+        }
+      }
+    },
+    "No folder chosen": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhuma pasta escolhida"
+          }
+        }
+      }
+    },
+    "No scanner": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem scanner"
+          }
+        }
+      }
+    },
+    "Normal": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "Not calibrated": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não calibrada"
+          }
+        }
+      }
+    },
+    "Not flattening": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem planificação"
+          }
+        }
+      }
+    },
+    "Not measured": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não medida"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligado"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligado"
+          }
+        }
+      }
+    },
+    "One page is missing between page %lld and page %lld": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta uma página entre a %1$lld e a %2$lld"
+          }
+        }
+      }
+    },
+    "Only of new pages": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só páginas novas"
+          }
+        }
+      }
+    },
+    "Open Book": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livro aberto"
+          }
+        }
+      }
+    },
+    "Open Book…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Scan…"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir digitalização…"
+          }
+        }
+      }
+    },
+    "Open book": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livro aberto"
+          }
+        }
+      }
+    },
+    "Optional. The name of this photograph's files when the scan is exported to a folder; without it, they are named after the scan's title and the page number": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional. O nome dos ficheiros desta fotografia quando exportas a digitalização para uma pasta; sem ele, têm o título da digitalização e o número da página"
+          }
+        }
+      }
+    },
+    "Outline": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contorno"
+          }
+        }
+      }
+    },
+    "Page": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página"
+          }
+        }
+      }
+    },
+    "Page %lld may be missing — check.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pode faltar a página %lld — confirma."
+          }
+        }
+      }
+    },
+    "Pages": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Páginas"
+          }
+        }
+      }
+    },
+    "Pages %lld and %lld may be missing — check.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podem faltar as páginas %1$lld e %2$lld — confirma."
+          }
+        }
+      }
+    },
+    "Pages %lld to %lld may be missing — check.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podem faltar as páginas %1$lld a %2$lld — confirma."
+          }
+        }
+      }
+    },
+    "Photograph": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografia"
+          }
+        }
+      }
+    },
+    "Photograph a book page by page with an overhead scanner. Copista finds the pages, flattens the curve near the spine, and keeps the untouched photographs.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografa livros, documentos e outros originais, página a página, com um scanner por cima. O Copista encontra as páginas, planifica a curva junto à lombada e guarda as fotografias originais."
+          }
+        }
+      }
+    },
+    "Play a sound when a picture is taken": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocar um som a cada fotografia"
+          }
+        }
+      }
+    },
+    "Plays photographs as if they came from a scanner, to try Copista without one.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passa fotografias como se viessem de um scanner, para experimentar o Copista sem ele."
+          }
+        }
+      }
+    },
+    "Processing…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A tratar…"
+          }
+        }
+      }
+    },
+    "Redo": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refazer"
+          }
+        }
+      }
+    },
+    "Reflections on the page.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reflexos na página."
+          }
+        }
+      }
+    },
+    "Refresh List": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar lista"
+          }
+        }
+      }
+    },
+    "Reload the list of books": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar a lista de digitalizações"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirar"
+          }
+        }
+      }
+    },
+    "Remove Selected": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirar a seleccionada"
+          }
+        }
+      }
+    },
+    "Remove from the book (the files are kept in the replaced folder)": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirar da digitalização (os ficheiros ficam guardados na pasta replaced)"
+          }
+        }
+      }
+    },
+    "Retake": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refazer"
+          }
+        }
+      }
+    },
+    "Retake Selected": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refazer a seleccionada"
+          }
+        }
+      }
+    },
+    "Retaking %@": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A refazer %@"
+          }
+        }
+      }
+    },
+    "Scale": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escala"
+          }
+        }
+      }
+    },
+    "Scanner light": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luz do scanner"
+          }
+        }
+      }
+    },
+    "Select a page to see its details.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolhe uma página para ver os pormenores."
+          }
+        }
+      }
+    },
+    "Show Book in Finder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Scan in Finder"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar a digitalização no Finder"
+          }
+        }
+      }
+    },
+    "Show Column Grid": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar a grelha das colunas"
+          }
+        }
+      }
+    },
+    "Show Grid": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar grelha"
+          }
+        }
+      }
+    },
+    "Show Page Outline": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar contorno das páginas"
+          }
+        }
+      }
+    },
+    "Show in Finder": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar no Finder"
+          }
+        }
+      }
+    },
+    "Show the alignment grid": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar a grelha de alinhamento"
+          }
+        }
+      }
+    },
+    "Show the column grid (temporary, for the design)": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar a grelha das colunas (provisório, para o design)"
+          }
+        }
+      }
+    },
+    "Show the inspector": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar o inspector"
+          }
+        }
+      }
+    },
+    "Show where the pages will be cut": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar onde as páginas vão ser cortadas"
+          }
+        }
+      }
+    },
+    "Simulated scanner": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanner simulado"
+          }
+        }
+      }
+    },
+    "Single Page": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página única"
+          }
+        }
+      }
+    },
+    "Single page": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página única"
+          }
+        }
+      }
+    },
+    "Start Camera": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligar a câmara"
+          }
+        }
+      }
+    },
+    "Start the camera first.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liga primeiro a câmara."
+          }
+        }
+      }
+    },
+    "Starting the camera…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A ligar a câmara…"
+          }
+        }
+      }
+    },
+    "Stop Camera": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligar a câmara"
+          }
+        }
+      }
+    },
+    "Take Picture": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografar"
+          }
+        }
+      }
+    },
+    "Take a picture": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografar"
+          }
+        }
+      }
+    },
+    "Take a picture (Space)": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografar (Espaço)"
+          }
+        }
+      }
+    },
+    "Take the picture after the page has been still for %@ s.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografar depois de a página estar parada %@ s."
+          }
+        }
+      }
+    },
+    "Take the picture by itself when the page is still": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografar sozinho quando a página está parada"
+          }
+        }
+      }
+    },
+    "Take the pictures with the Space bar, or switch on Auto and turn the pages.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografa com a barra de espaços, ou liga o Auto e vai virando as páginas."
+          }
+        }
+      }
+    },
+    "The UVDoc model gave an unexpected answer.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O modelo UVDoc deu uma resposta inesperada."
+          }
+        }
+      }
+    },
+    "The UVDoc model is not in this build; pages are split but not flattened.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O modelo UVDoc não está nesta versão; as páginas separam-se mas não se planificam."
+          }
+        }
+      }
+    },
+    "The book could not be created: %@": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível criar a digitalização: %@"
+          }
+        }
+      }
+    },
+    "The book has no pages yet.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A digitalização ainda não tem páginas."
+          }
+        }
+      }
+    },
+    "The book lies tilted; Copista turns it straight before it cuts the pages": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O original está inclinado; o Copista endireita-o antes de cortar as páginas"
+          }
+        }
+      }
+    },
+    "The book lies tilted; a whole photo is kept as it came": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O original está inclinado; a fotografia completa fica como veio"
+          }
+        }
+      }
+    },
+    "The camera could not be prepared: %@": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível preparar a câmara: %@"
+          }
+        }
+      }
+    },
+    "The camera could not be started.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ligar a câmara."
+          }
+        }
+      }
+    },
+    "The camera delivers its pictures in a format Copista cannot read.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A câmara dá as imagens num formato que o Copista não lê."
+          }
+        }
+      }
+    },
+    "The camera did not deliver a picture in time.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A câmara não deu nenhuma imagem a tempo."
+          }
+        }
+      }
+    },
+    "The camera is not connected.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A câmara não está ligada."
+          }
+        }
+      }
+    },
+    "The camera is off.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A câmara está desligada."
+          }
+        }
+      }
+    },
+    "The camera stopped.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A câmara parou."
+          }
+        }
+      }
+    },
+    "The camera stopped: %@": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A câmara parou: %@"
+          }
+        }
+      }
+    },
+    "The camera was disconnected.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A câmara foi desligada."
+          }
+        }
+      }
+    },
+    "The camera was not found.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não se encontrou a câmara."
+          }
+        }
+      }
+    },
+    "The disk is back: the scan is open again.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O disco voltou: a digitalização está aberta outra vez."
+          }
+        }
+      }
+    },
+    "The move cannot be undone: the scan the picture came from is no longer in the Trash.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não se pode desfazer: a digitalização de onde veio a fotografia já não está no Lixo."
+          }
+        }
+      }
+    },
+    "The next picture replaces this one": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A próxima fotografia substitui esta"
+          }
+        }
+      }
+    },
+    "The outline of the page was not found; it was only cropped.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não se encontrou o contorno da página; só foi recortada."
+          }
+        }
+      }
+    },
+    "The page could not be prepared for the UVDoc model.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível preparar a página para o modelo UVDoc."
+          }
+        }
+      }
+    },
+    "The pages you photograph appear here.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As páginas que fotografares aparecem aqui."
+          }
+        }
+      }
+    },
+    "The paper is not evenly white: use plain white paper, with nothing printed on it, lying flat.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O papel não é branco por igual: usa papel branco liso, sem nada impresso, bem assente."
+          }
+        }
+      }
+    },
+    "The photograph is no longer in this scan: nothing was made again.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fotografia já não está nesta digitalização: nada foi feito de novo."
+          }
+        }
+      }
+    },
+    "The photograph is no longer in this scan: nothing was moved.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fotografia já não está nesta digitalização: nada mudou de sítio."
+          }
+        }
+      }
+    },
+    "The picture %@ could not be read.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler a imagem %@."
+          }
+        }
+      }
+    },
+    "The picture %@ could not be written.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível gravar a imagem %@."
+          }
+        }
+      }
+    },
+    "The picture %@ is not in this book.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fotografia %@ não está nesta digitalização."
+          }
+        }
+      }
+    },
+    "The picture could not be moved to the other scan, and stays where it was: %@": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível passar a fotografia para a outra digitalização, e ficou onde estava: %@"
+          }
+        }
+      }
+    },
+    "The picture could not be moved to the other scan, and stays where it was: there is already a file %@ in “%@”.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível passar a fotografia para a outra digitalização, e ficou onde estava: já há um ficheiro %1$@ em «%2$@»."
+          }
+        }
+      }
+    },
+    "The picture is already in this scan.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fotografia já está nesta digitalização."
+          }
+        }
+      }
+    },
+    "The scan is in use by another program; try again in a moment.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A digitalização está a ser usada por outro programa; tenta de novo daqui a pouco."
+          }
+        }
+      }
+    },
+    "The scan is no longer in the Trash: it cannot be brought back.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A digitalização já não está no Lixo: não se pode trazer de volta."
+          }
+        }
+      }
+    },
+    "The scan was moved or deleted outside Copista.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A digitalização foi movida ou apagada fora do Copista."
+          }
+        }
+      }
+    },
+    "The scan was moved or deleted outside Copista. The picture was kept in “%@”.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A digitalização foi movida ou apagada fora do Copista. A fotografia ficou em «%@»."
+          }
+        }
+      }
+    },
+    "The scan's disk was disconnected. The scan opens again when the disk is back.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O disco da digitalização foi desligado. Ela volta a abrir quando o ligares outra vez."
+          }
+        }
+      }
+    },
+    "The scanner is not connected.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O scanner não está ligado."
+          }
+        }
+      }
+    },
+    "The simulator folder has no pictures.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pasta do simulador não tem imagens."
+          }
+        }
+      }
+    },
+    "There is already a folder where the scan was: it stays in the Trash.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já há uma pasta onde estava a digitalização: fica no Lixo."
+          }
+        }
+      }
+    },
+    "There is no book in %@.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há nenhuma digitalização em %@."
+          }
+        }
+      }
+    },
+    "This book was written by a newer version of Copista (format %lld).": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta digitalização foi feita por uma versão mais recente do Copista (formato %lld)."
+          }
+        }
+      }
+    },
+    "This photograph is already on its way to another scan.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta fotografia já está a passar para outra digitalização."
+          }
+        }
+      }
+    },
+    "Tilted %@°": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclinado %@°"
+          }
+        }
+      }
+    },
+    "Tilted: correcting %@°": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclinado: correcção de %@°"
+          }
+        }
+      }
+    },
+    "Title": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título"
+          }
+        }
+      }
+    },
+    "Title of the book": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title of the scan"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título da digitalização"
+          }
+        }
+      }
+    },
+    "To take grain away, the app joins several frames in a row into one picture; the original must be still.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para tirar grão, a app junta várias imagens seguidas numa só fotografia; o original tem de estar parado."
+          }
+        }
+      }
+    },
+    "Too little white paper was found. Cover most of the mat with plain white paper (two A4 sheets side by side) and try again.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encontrou-se pouco papel branco. Cobre a maior parte do tapete com papel branco liso (duas folhas A4 lado a lado) e tenta de novo."
+          }
+        }
+      }
+    },
+    "Too tilted: straighten the book": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muito inclinado: endireita o original"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentar de novo"
+          }
+        }
+      }
+    },
+    "Turn pictures upside down (scanner used from the other side of the table)": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virar as fotografias ao contrário (scanner usado do outro lado da mesa)"
+          }
+        }
+      }
+    },
+    "Turn the page": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vira a página"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desfazer"
+          }
+        }
+      }
+    },
+    "Undo: Move Page": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Page"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mudança de lugar"
+          }
+        }
+      }
+    },
+    "Undo: Move to Another Scan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Another Scan"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passagem para outra digitalização"
+          }
+        }
+      }
+    },
+    "Wait": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperar"
+          }
+        }
+      }
+    },
+    "Warn about skipped pages": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisar de páginas saltadas"
+          }
+        }
+      }
+    },
+    "You skipped page %lld": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saltaste a página %lld"
+          }
+        }
+      }
+    },
+    "You skipped pages %lld and %lld": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saltaste as páginas %1$lld e %2$lld"
+          }
+        }
+      }
+    },
+    "You skipped pages %lld to %lld": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saltaste as páginas %1$lld a %2$lld"
+          }
+        }
+      }
+    },
+    "cropped": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "recortada"
+          }
+        }
+      }
+    },
+    "flattened (UVDoc)": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "planificada (UVDoc)"
+          }
+        }
+      }
+    },
+    "not flattened": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sem planificação"
+          }
+        }
+      }
+    },
+    "processing %lld": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a tratar %lld"
+          }
+        }
+      }
+    },
+    "straightened": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "endireitada"
+          }
+        }
+      }
+    },
+    "“%@” went to the Trash. ⌘Z brings it back.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» foi para o Lixo. ⌘Z traz de volta."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

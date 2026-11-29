@@ -1,0 +1,25 @@
+# Python 3.12 on macOS (Core ML predictions only run on a Mac).
+# coremltools 9.0 is tested by its authors with torch up to 2.7.0, hence this pair.
+coremltools==9.0
+torch==2.7.0
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+
+# What the five packages above pulled in when the model was converted.
+attrs==26.1.0
+cattrs==26.2.1
+filelock==4.3.1
+fsspec==2026.9.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+mpmath==1.3.0
+networkx==3.7
+packaging==26.4
+protobuf==7.36.2
+pyaml==26.7.0
+PyYAML==6.0.4
+setuptools==84.2.1
+sympy==1.14.0
+tqdm==4.70.1
+typing_extensions==4.16.0
