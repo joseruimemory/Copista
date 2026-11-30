@@ -158,7 +158,7 @@ public final class FrameHub: @unchecked Sendable {
             }
         }
         lock.lock()
-        if let freshLayout { lastLayout = freshLayout }
+        if let freshLayout { lastLayout = Self.steadied(freshLayout, keeping: lastLayout) }
         if let freshEmptyMat { lastEmptyMat = freshEmptyMat }
         // For `log stream --level debug`: how the frames after a tone change differ from the one before it and from
         // the previous frame, which is what `AutoCaptureConfig.toneChangeSeconds` must cover.
@@ -250,6 +250,34 @@ public final class FrameHub: @unchecked Sendable {
         if let (request, result) = finished { request.continuation.resume(with: result) }
         if trigger { onAutoTrigger?() }
     }
+
+    /// The live outline to show: the one shown already, with its tilt, while every corner of the new one is within
+    /// `steadyReach` of it, so that it moves when the paper moves and not with the noise of the measurement; the fold
+    /// alone is taken from the new one when it has moved by more than that (on a cover, where there is no fold, the
+    /// one found wanders). Measured on a light cover in the lamp's light on the mat (60 consecutive frames, nothing
+    /// moving): the outline found on each analysis picture, about 320 wide, turned by 0.1° to 1.0° and its corners
+    /// moved by up to 24 pixels of the 5104-wide picture, so that it trembled in the live view and «Tilted» came and
+    /// went; the cut, measured on the photograph twice as finely, stayed within 0.2°. A page turned or a book moved by
+    /// more than that is followed at once.
+    static func steadied(_ fresh: PageLayout?, keeping shown: PageLayout?) -> PageLayout? {
+        guard let fresh, let shown else { return fresh }
+        let reach = steadyReach
+        let near = zip(fresh.corners.points, shown.corners.points).allSatisfy {
+            abs($0.x - $1.x) <= reach && abs($0.y - $1.y) <= reach
+        }
+        guard near else { return fresh }
+        var kept = shown
+        switch (fresh.gutterX, shown.gutterX) {
+        case let (a?, b?) where abs(a - b) <= reach: break
+        case (nil, nil): break
+        default: kept.gutterX = fresh.gutterX
+        }
+        return kept
+    }
+
+    /// How far, as a fraction of the picture's width or height, the live outline may wander before it is redrawn:
+    /// 0.8 %, about 40 pixels of a 5104-wide picture, under 3 samples of the analysis picture.
+    static let steadyReach = 0.008
 
     /// Takes a full-resolution picture from the stream. With `frames` greater than one the frames are averaged,
     /// which lowers the noise of a still scene (use a power of two).

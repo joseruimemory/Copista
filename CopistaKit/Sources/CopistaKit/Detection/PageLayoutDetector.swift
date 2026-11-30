@@ -720,6 +720,22 @@ public enum PageLayoutDetector {
             y0 = rows.lowerBound; y1 = rows.upperBound
             paperRows = rows
         }
+        // The lamp's light on the mat, joined to the top or the bottom of the paper, is not paper either: those rows
+        // are taken off the region (see `softEnds`), so that neither the box nor the outline nor the tilt takes them in.
+        let soft = softEnds(first: Array(first[(paperRows.lowerBound - whole.y0)...(paperRows.upperBound - whole.y0)]),
+                            last: Array(last[(paperRows.lowerBound - whole.y0)...(paperRows.upperBound - whole.y0)]),
+                            from: paperRows.lowerBound, in: gray, options: options)
+        if soft.top > 0 || soft.bottom > 0 {
+            let rows = (paperRows.lowerBound + soft.top)...(paperRows.upperBound - soft.bottom)
+            for y in paperRows where !rows.contains(y) {
+                for x in whole.x0...whole.x1 where label[y * w + x] == bestLabel { label[y * w + x] = 0; bestSize -= 1 }
+            }
+            let kept = (rows.lowerBound - whole.y0)...(rows.upperBound - whole.y0)
+            x0 = first[kept].filter { $0 >= 0 }.min() ?? x0
+            x1 = last[kept].max() ?? x1
+            y0 = rows.lowerBound; y1 = rows.upperBound
+            paperRows = rows
+        }
         // Things lying against the book's sides, such as glass weights, are not paper: what stands out beyond a side
         // is taken off the region (see `standingOut`), and those rows do not measure the tilt.
         let out = standingOut(first: Array(first[(paperRows.lowerBound - whole.y0)...(paperRows.upperBound - whole.y0)]),
@@ -809,6 +825,81 @@ public enum PageLayoutDetector {
             found.sides = ({ out.left.at($0 - from) }, { out.right.at($0 - from) }, near)
         }
         return found
+    }
+
+    /// How many rows at the top and at the bottom of a region are the lamp's light on the mat, not paper, from where
+    /// each row of the region begins (`first`) and ends (`last`), from top to bottom, the first of them row `y0` of `gray`.
+    ///
+    /// A lamp beside the scanner lights a broad, soft band of the mat. When it reaches the book and is lighter than the
+    /// level the mat is cut at, it joins the paper's region: on the Cartilha do Lavrador nº 11, a darker cover (its
+    /// lightest twentieth at 183, where the earlier covers reached 224 to 234) put that level at 43, under the band
+    /// (50 to 60) that ran from the cover's top to the top of the picture, and the outline went up to the edge of the
+    /// picture, tilted by the band's sides, in the live view and in the cut. The band's edge is soft: across it the
+    /// mat rises a few grey levels; the paper's edge rises 100 and more. So a row whose ends are both soft, 1 % of the
+    /// picture's width inside against as far outside (under `minimumEdgeStep`, and under a quarter of the paper's own
+    /// sides), is light on the mat; the rows at either end of the region that are, up to the first two sharp rows in a
+    /// row, are taken off when they are at least a fiftieth of the rows and nearer the mat beside the paper than the
+    /// paper itself, in their mean level (the band 50 to 60, the mat 18, the cover's rows 150 and more). Only when the
+    /// paper's own sides are sharp (the median over the middle half of the rows, three times `minimumEdgeStep`): a pale
+    /// book on a light surface stays as it was. Never more than half the rows, both ends together. A row whose ends
+    /// reach the sides of the picture cannot be measured, and stops the count. The earlier covers had the band joined
+    /// too, narrower than the cover: the rows covered less than `coverage` took it off, as they still do.
+    static func softEnds(first: [Int], last: [Int], from y0: Int, in gray: GrayImage,
+                         options: Options) -> (top: Int, bottom: Int) {
+        let n = first.count
+        guard n >= 20, last.count == n else { return (0, 0) }
+        let w = gray.width
+        let k = max(2, Int((Double(w) * 0.01).rounded()))
+        // The sharper of the row's two ends; inside, the row's middle when the row is narrower than twice `k`. And
+        // the level just outside the row, and the row's mean level from end to end.
+        var outside = [Double](repeating: .nan, count: n), level = [Double](repeating: .nan, count: n)
+        func step(_ i: Int) -> Double? {
+            let a = first[i], b = last[i], y = y0 + i
+            guard a >= 0, b >= a, y >= 0, y < gray.height else { return nil }
+            var sum = 0
+            for x in a...b { sum += Int(gray[x, y]) }
+            level[i] = Double(sum) / Double(b - a + 1)
+            let middle = (a + b) / 2
+            var sharpest: Double?
+            if a - k >= 0 {
+                sharpest = Double(gray[min(a + k, middle), y]) - Double(gray[a - k, y])
+                outside[i] = Double(gray[a - k, y])
+            }
+            if b + k < w {
+                sharpest = max(sharpest ?? -.infinity, Double(gray[max(b - k, middle), y]) - Double(gray[b + k, y]))
+                outside[i] = outside[i].isNaN ? Double(gray[b + k, y]) : min(outside[i], Double(gray[b + k, y]))
+            }
+            return sharpest
+        }
+        let steps = (0..<n).map(step)
+        let rows = (n / 4)..<(n - n / 4)
+        func median(_ values: ArraySlice<Double>) -> Double? {
+            let v = values.filter { !$0.isNaN }.sorted()
+            return v.isEmpty ? nil : v[v.count / 2]
+        }
+        guard let sides = median(steps[rows].map { $0 ?? .nan }[...]), sides >= 3 * options.minimumEdgeStep,
+              let paper = median(level[rows]), let mat = median(outside[rows]) else { return (0, 0) }
+        // Soft: under `minimumEdgeStep`, or under a quarter of the paper's own sides (where the band meets the paper,
+        // its last rows rise a little more, 12 to 34 levels, against 150 to 180 at the cover's edge). And lamp's light,
+        // nearer the mat than the paper: the bottom of a pale book's pages, soft at its ends too, is paper (taking
+        // those rows off cut it to a strip).
+        let limit = max(options.minimumEdgeStep, 0.25 * sides), dim = (mat + paper) / 2
+        func soft(_ i: Int) -> Bool { (steps[i].map { $0 < limit } ?? false) && level[i] < dim }
+        // A band is at least a fiftieth of the rows (3 at least): the row or two where the paper's edge is half in the
+        // row, between mat and paper, are soft too, and stay.
+        let least = max(3, n / 50)
+        func run(_ order: [Int]) -> Int {
+            var j = 0
+            while j < order.count {
+                if !soft(order[j]) && (j + 1 == order.count || !soft(order[j + 1])) { break }
+                if steps[order[j]] == nil { break }
+                j += 1
+            }
+            return j >= least ? j : 0
+        }
+        let top = run(Array(0..<n)), bottom = run(Array((0..<n).reversed()))
+        // Never more than half the rows, both ends together.
+        return top + bottom <= n / 2 ? (top, bottom) : (0, 0)
     }
 
     /// How many rows at the top and at the bottom of a region are a ruler laid against the paper, from where each row
