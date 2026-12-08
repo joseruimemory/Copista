@@ -153,12 +153,21 @@ public enum PageLayoutDetector {
         /// out by `minimumEdgeStep` and by `minimumEdgeRatio` of the level outside them (`snappedSides`): a dark cover
         /// lying in the lamp's light makes one soft region with that light, and its own sides are a little way from the
         /// region's (a darkened cover of «A Horta Familiar»: 3 sides of 76 % to 276 %; the lamp's band on the empty mat
-        /// 10 % at most). Off for the cut, which keeps the first region.
+        /// 10 % at most). Off for the cut, which keeps the first region, or the paper above the lamp's light
+        /// (`clearOfTheLamp`).
         public var raiseLevelPastSoftRegions = false
         public var minimumEdgeRatio = 0.12
         /// The smallest box, as a fraction of the picture, whose sides are moved to where they are sharpest (a cover of
         /// «A Horta Familiar» is 19 %; a glass weight 1 % to 2 %; a booklet small enough is sharp without moving).
         public var snapArea = 0.05
+        /// For the cut: under this tilt, in degrees, a paper lies straight, and whole rows take the lamp's light off its
+        /// ends (`softEnds`); from it on they cannot, and the paper is the one found above that light
+        /// (`clearOfTheLamp`). Covers laid straight by hand lie within 1.2° (16 covers of the books scanned so far),
+        /// and at 1.5° the wedge of lit mat the rows leave is one pixel of the picture a cover is searched on.
+        public var straightTilt = 1.5
+        /// A paper whose upright box loses more than half its width or its height to `coverage`, and whose sides are
+        /// turned by this much or more, in degrees, is measured along its own sides (`paper(of:)`).
+        public var turnedTilt = 10.0
 
         public init() {}
     }
@@ -457,6 +466,15 @@ public enum PageLayoutDetector {
         /// on the side: a glass lying over a corner, past the top or the bottom of the book, is not a cover larger
         /// than the block (without this, the left page of c0014, c0024 and c0027 grew 42 px into a glass).
         var sides: (left: (Int) -> Double, right: (Int) -> Double, near: Double)? = nil
+        /// Whether the lamp's light on the mat is joined to it (`softEnds`): rows of it at its ends, taken off or too
+        /// many to take off, or sides too soft to tell. For the cut, the paper is then looked for above that light
+        /// (`clearOfTheLamp`).
+        var lampLight = false
+        /// Every pixel of the region the paper was found in, as the mat left it, before anything was taken off it
+        /// (`inside` is what was kept), and the rows of it that were kept: without a ruler's, and without those
+        /// `softEnds` took off for the lamp's light.
+        var region: [Bool] = []
+        var rows = 0...0
 
         /// Each page's own box, from the fold at `g` out, in the coordinates of the picture.
         ///
@@ -512,16 +530,21 @@ public enum PageLayoutDetector {
     /// raised past it, because a dark cover lying in that light makes one region with it (the cover's edge is sharp, the
     /// band's is not), and the search goes on until the region left is too small. The cut keeps the first region: raised
     /// past a pale book on a light surface, whose edge is soft too, the level left a strip of it (3 of 6 such books
-    /// were cut worse than in 0.2.1, one to a strip of 245 px).
+    /// were cut worse than in 0.2.1, one to a strip of 245 px). It leaves the first region only for a paper with sharp
+    /// sides found above the lamp's light, when that light is joined to the first (`clearOfTheLamp`).
     static func findPaper(inGray gray: GrayImage, options: Options) -> Paper? {
         guard gray.width >= 16, gray.height >= 16 else { return nil }
         let (mat, bright) = matAndBright(gray, lightest: options.lightestFraction)
         guard bright - mat >= options.minimumContrast else { return nil }
         var level = min(250, mat + max(18, options.levelShare * (bright - mat)))
         let rise = max(8, 0.1 * (bright - mat))
+        guard options.raiseLevelPastSoftRegions else {
+            guard level < bright else { return nil }
+            return clearOfTheLamp(paper(inGray: gray, level: UInt8(level), options: options), in: gray, above: level,
+                                  by: rise, under: (mat + bright) / 2, options: options)
+        }
         while level < bright {
             guard let found = paper(inGray: gray, level: UInt8(level), options: options) else { return nil }
-            guard options.raiseLevelPastSoftRegions else { return found }
             if found.edgeStep >= options.minimumEdgeStep { return found }
             // Only a large region, lighter inside than out: a glass weight at the picture's edge is small, and hollow.
             let box = found.layout.paper
@@ -530,6 +553,142 @@ public enum PageLayoutDetector {
             level += rise
         }
         return nil
+    }
+
+    /// For the cut: `first`, the paper found at the first level, or the paper found above the lamp's light.
+    ///
+    /// The first level is the mat's, measured at the edges of the picture, plus `levelShare` of the way to the paper:
+    /// low, so that a dark cover is paper. A lamp beside the scanner lights a band of the mat to about that very level
+    /// (around a cover of «Cultura do Tomateiro»: the mat at 20, the first level at 39 to 43, the band at 40 to 55), so
+    /// the band joins the paper's region, and how much of it does changes with a single grey level. `softEnds` takes
+    /// the band off by whole rows, which is right for a paper lying straight and not otherwise:
+    ///
+    /// - on a tilted paper, the rows between its two upper corners are part band and part paper, and stay: the outline
+    ///   kept a wedge of lit mat above the top edge, a quarter of the paper's width times the tangent of the tilt (the
+    ///   cut 26 px off at 5°, 47 at 10°, 85 at 20°), and the band running down one side bent the tilt of the live
+    ///   outline (2.2° for a cover lying at 3.7°, a corner 55 px off);
+    /// - when the band runs along both ends of the paper's rows, `softEnds` cannot tell the paper's own sides, and when
+    ///   it would take off more than half the rows it takes off none: the box was the band's, 660 px off, or the
+    ///   paper's, by one grey level (the same photograph through another JPEG decoder).
+    ///
+    /// Above the band, the region is the paper alone. So when `softEnds` found the lamp's light on the first region
+    /// (`Paper.lampLight`), or no paper could be made of the first level's region, the level is raised by `rise` at a
+    /// time until a paper is found with sharp sides and no such light, under `ceiling` (half way from the mat to the
+    /// paper: the lamp's light is nearer the mat). That paper is the answer when it lies tilted (`straightTilt`), or
+    /// when the first one is not the same paper (a corner more than 3 pixels from its own, in x or in y). A paper lying
+    /// straight that the higher level confirms stays as the first level found it, to the pixel: its edge is a pixel or
+    /// two further out there (0 to 2.3 pixels on the 47 outlines of real photographs where both were
+    /// found; 3 to 95 where the first was wrong). With no such paper above (a dark cover, which is below the higher
+    /// level; a pale book on a light surface, whose strip has soft sides too) the first stays, as before. What is
+    /// found above must be part of the first region, not something else lying on the mat. It must not have taken back
+    /// the light `softEnds` took off the first one (`takesTheLightBack`). And what the higher level took off must be
+    /// light, not paper (`onlyLight(beyond:of:in:options:)`): the darker half of a cover, or one page of a book that a
+    /// higher level splits at its fold, would otherwise pass for the whole.
+    static func clearOfTheLamp(_ first: Paper?, in gray: GrayImage, above level: Double, by rise: Double,
+                               under ceiling: Double, options: Options) -> Paper? {
+        if let first, !first.lampLight { return first }
+        var level = level + rise
+        var clear: Paper?
+        while clear == nil, level < ceiling, let found = paper(inGray: gray, level: UInt8(level), options: options) {
+            let light = found.lampLight || (first.map { takesTheLightBack(found, from: $0, in: gray, dim: ceiling) } ?? false)
+            if light { level += rise } else { clear = found }
+        }
+        guard let clear else { return first }
+        guard let first else { return clear }
+        // Part of the first region: its middle lies in it.
+        guard first.region[(clear.y0 + clear.y1) / 2 * first.width + (clear.x0 + clear.x1) / 2] else { return first }
+        let straight = max(abs(first.layout.tiltDegrees ?? 0), abs(clear.layout.tiltDegrees ?? 0)) < options.straightTilt
+        let same = zip(first.layout.corners.points, clear.layout.corners.points).allSatisfy {
+            abs($0.x - $1.x) <= 3 && abs($0.y - $1.y) <= 3
+        }
+        if straight && same { return first }
+        return onlyLight(beyond: clear, of: first, in: gray, options: options) ? clear : first
+    }
+
+    /// Whether `found`, a paper found at a higher level, still has rows of the lamp's light that `softEnds` took off
+    /// `first`.
+    ///
+    /// At a higher level the band's rows can be sharp enough at their ends to stay: above a dark cover, whose own sides
+    /// stand out by little, `softEnds` calls soft only what steps by less than `minimumEdgeStep`, and nearer its
+    /// middle the band steps by more (a dark cover of «A Horta Familiar» turned by 4°: found whole at the first level,
+    /// and with the band back in its outline, to the top of the picture, at the next). The rows the first paper lost
+    /// that are its own (the tip of a tilted paper's corner goes with the band's rows) are paper from end to end at
+    /// the higher level; the band's are nearer the mat than the paper (`dim`: half way between them, as in
+    /// `softEnds`). Three such rows: the light is still there.
+    static func takesTheLightBack(_ found: Paper, from first: Paper, in gray: GrayImage, dim: Double) -> Bool {
+        let w = found.width
+        var rows = 0
+        for y in found.rows where !first.rows.contains(y) {
+            var a = -1, b = -1
+            for x in 0..<w where found.inside[y * w + x] {
+                if a < 0 { a = x }
+                b = x
+            }
+            guard a >= 0 else { continue }
+            var sum = 0
+            for x in a...b { sum += Int(gray[x, y]) }
+            if Double(sum) / Double(b - a + 1) < dim { rows += 1 }
+        }
+        return rows >= 3
+    }
+
+    /// Whether what the region of `first` has beyond the paper `clear`, found in it at a higher level, is the lamp's
+    /// light on the mat and not paper: beyond no side of `clear` is there a straight edge parallel to it.
+    ///
+    /// The lamp's light fades into the mat; a paper's edge is a step, however dark the paper, and it runs parallel to
+    /// the side of what is left of it. The darker lower half of an album's cover is under the higher level, and so is
+    /// one page of an open book when the fold between its pages is: both come off the region with the light, and
+    /// what is left has sharp sides. So, out from each side of `clear` along its normal (from the points `sideSteps`
+    /// measures it on), pixel by pixel while at least half those points are still in the region of `first` (the
+    /// region as the mat left it: the rows `softEnds` took off for light may be a dark part of the paper, which is
+    /// what is being asked): from 5 pixels out, the median over those points of the level there minus the level 5
+    /// pixels further out. A median of `minimumEdgeStep` at any distance is an edge of the paper beyond that side.
+    /// The median along the side, because the mat has a grain: between two single pixels, 5 apart, it differs by 12
+    /// levels somewhere along most ways out. Measured: 4 levels at most beyond a cover at 50 tilts with the lamp's
+    /// light joined to it, the first level moved by up to 3 grey levels either way; 14 to 28 on covers drawn with a
+    /// darker lower half beside lamps of three strengths; 28 to 210 where a higher level took off half an album's
+    /// cover, a page of an open book or most of a pale book, on 136 real photographs. A page printed black
+    /// to its edge has no step against the black mat (0), and passes for light: the other conditions keep it.
+    static func onlyLight(beyond clear: Paper, of first: Paper, in gray: GrayImage, options: Options) -> Bool {
+        let w = first.width, h = first.height
+        let p = clear.layout.corners.points
+        let cx = p.map { Double($0.x) }.reduce(0, +) / 4, cy = p.map { Double($0.y) }.reduce(0, +) / 4
+        func pixel(_ x: Double, _ y: Double) -> Int? {
+            let ix = Int(x.rounded()), iy = Int(y.rounded())
+            return ix >= 0 && iy >= 0 && ix < w && iy < h ? iy * w + ix : nil
+        }
+        for i in 0..<4 {
+            let a = p[i], b = p[(i + 1) % 4]
+            let len = hypot(Double(b.x - a.x), Double(b.y - a.y))
+            guard len >= 4 else { continue }
+            // The normal of the side, pointing away from the paper's centre.
+            var nx = -Double(b.y - a.y) / len, ny = Double(b.x - a.x) / len
+            if nx * (Double(a.x + b.x) / 2 - cx) + ny * (Double(a.y + b.y) / 2 - cy) < 0 { nx = -nx; ny = -ny }
+            let n = Int(len)
+            let points = ((n / 10)..<max(n / 10 + 1, n - n / 10)).map { j -> (x: Double, y: Double) in
+                let t = Double(j) / Double(n)
+                return (Double(a.x) + Double(b.x - a.x) * t, Double(a.y) + Double(b.y - a.y) * t)
+            }
+            var going = [Bool](repeating: true, count: points.count)
+            var d = 1.0
+            while true {
+                var steps: [Double] = [], still = 0
+                for (k, q) in points.enumerated() where going[k] {
+                    guard let here = pixel(q.x + nx * d, q.y + ny * d), first.region[here] else { going[k] = false; continue }
+                    still += 1
+                    if d >= 5, let further = pixel(q.x + nx * (d + 5), q.y + ny * (d + 5)) {
+                        steps.append(Double(gray.data[here]) - Double(gray.data[further]))
+                    }
+                }
+                guard 2 * still >= points.count else { break }
+                if 2 * steps.count >= points.count {
+                    steps.sort()
+                    if steps[steps.count / 2] >= options.minimumEdgeStep { return false }
+                }
+                d += 1
+            }
+        }
+        return true
     }
 
     /// The level of the mat, the median of a band 3 % wide along the four edges, and the level that the lightest
@@ -767,19 +926,35 @@ public enum PageLayoutDetector {
             return Double(n) / Double(y1 - y0 + 1)
         }
         let minimum = options.coverage
+        let untrimmed = (x0: x0, x1: x1, y0: y0, y1: y1)
         while y0 < y1 && rowCover(y0) < minimum { y0 += 1 }
         while y1 > y0 && rowCover(y1) < minimum { y1 -= 1 }
         while x0 < x1 && columnCover(x0) < minimum { x0 += 1 }
         while x1 > x0 && columnCover(x1) < minimum { x1 -= 1 }
+        // A paper turned far from straight covers no row of its upright box to three quarters: a row crosses it over
+        // its width divided by the cosine of the turn, and the box is its width times the cosine plus its height times
+        // the sine (a cover of 1220 × 1880 px: 76 % at 15°, 73 % at 20°, 71 % at 30°). Its box lost every row, or kept a
+        // strip: no paper, and so «the empty mat» for a cover lying at 20°, or a strip taken for an open book. When
+        // more than half the box goes that way and the sides say the paper is turned (`turnedTilt`), the paper is
+        // measured along its own sides instead: the box as it was, the tilt of the sides, and below, as for any tilted
+        // paper, the outline along them (`turnedBox`, which takes the thin ends off by itself).
+        var turned: Double?
+        if 2 * (x1 - x0) < untrimmed.x1 - untrimmed.x0 || 2 * (y1 - y0) < untrimmed.y1 - untrimmed.y0,
+           let along = tiltAlongTheSides(first: Array(first[(paperRows.lowerBound - whole.y0)...(paperRows.upperBound - whole.y0)]),
+                                         last: Array(last[(paperRows.lowerBound - whole.y0)...(paperRows.upperBound - whole.y0)])),
+           abs(along) >= options.turnedTilt {
+            turned = along
+            (x0, x1, y0, y1) = untrimmed
+        }
         guard x1 - x0 >= 8, y1 - y0 >= 8 else { return nil }
 
-        let paper = CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0)
+        var paper = CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0)
         // The tilt, from the two sides of the book: in each row of the middle of the paper, where the paper begins
         // and ends. Its top and bottom are left out, where a ruler lies against the book and where the rows that
         // a tilted book covers only in part were taken off the box.
         var left: [CGPoint] = [], right: [CGPoint] = []
         let skip = (y1 - y0) / 10
-        for y in (y0 + skip)...max(y0 + skip, y1 - skip) {
+        for y in (y0 + skip)...max(y0 + skip, y1 - skip) where turned == nil {
             var first = -1, last = -1
             for x in 0..<w where label[y * w + x] == bestLabel {
                 if first < 0 { first = x }
@@ -790,7 +965,7 @@ public enum PageLayoutDetector {
             if out?.followsLeft(k, first) ?? true { left.append(CGPoint(x: first, y: y)) }
             if out?.followsRight(k, last) ?? true { right.append(CGPoint(x: last, y: y)) }
         }
-        let tilt = sideAngle(left, right)
+        let tilt = turned ?? sideAngle(left, right)
         // The paper as it lies, when it lies tilted: the same box, found along the paper's own sides.
         var outline: Quad?
         if let tilt, abs(tilt) >= 0.2 {
@@ -815,11 +990,21 @@ public enum PageLayoutDetector {
                 if area(whole) < area(cut) { outline = whole }
             }
         }
+        if turned != nil {
+            // Its box: the upright one around the outline, inside the picture.
+            guard let p = outline?.points else { return nil }
+            x0 = max(0, Int(p.map(\.x).min()!.rounded(.down))); x1 = min(w - 1, Int(p.map(\.x).max()!.rounded(.up)))
+            y0 = max(0, Int(p.map(\.y).min()!.rounded(.down))); y1 = min(h - 1, Int(p.map(\.y).max()!.rounded(.up)))
+            paper = CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0)
+        }
         var inside = [Bool](repeating: false, count: w * h)
         for i in 0..<(w * h) where label[i] == bestLabel && paperRows.contains(i / w) { inside[i] = true }
         let layout = PageLayout(paper: paper, tiltDegrees: tilt, outline: outline)
         var found = Paper(layout: layout, width: w, height: h, inside: inside, x0: x0, x1: x1, y0: y0, y1: y1,
                           edgeStep: edgeStep(of: layout.corners, in: gray))
+        found.lampLight = soft.light
+        found.region = labels.map { $0 == target }
+        found.rows = paperRows
         if let out {
             let from = paperRows.lowerBound, near = max(2, 2 * out.near)
             found.sides = ({ out.left.at($0 - from) }, { out.right.at($0 - from) }, near)
@@ -844,10 +1029,15 @@ public enum PageLayoutDetector {
     /// book on a light surface stays as it was. Never more than half the rows, both ends together. A row whose ends
     /// reach the sides of the picture cannot be measured, and stops the count. The earlier covers had the band joined
     /// too, narrower than the cover: the rows covered less than `coverage` took it off, as they still do.
+    ///
+    /// `light`: whether the lamp's light is on this region, as far as rows can tell: rows of it at its ends, whether
+    /// they were taken off or were more than half the rows, or sides too soft to be a paper's (the band running along
+    /// both ends of the paper's rows, or a pale book). For the cut the paper is then looked for above that light
+    /// (`clearOfTheLamp`), which is how a tilted paper is rid of it.
     static func softEnds(first: [Int], last: [Int], from y0: Int, in gray: GrayImage,
-                         options: Options) -> (top: Int, bottom: Int) {
+                         options: Options) -> (top: Int, bottom: Int, light: Bool) {
         let n = first.count
-        guard n >= 20, last.count == n else { return (0, 0) }
+        guard n >= 20, last.count == n else { return (0, 0, false) }
         let w = gray.width
         let k = max(2, Int((Double(w) * 0.01).rounded()))
         // The sharper of the row's two ends; inside, the row's middle when the row is narrower than twice `k`. And
@@ -877,8 +1067,9 @@ public enum PageLayoutDetector {
             let v = values.filter { !$0.isNaN }.sorted()
             return v.isEmpty ? nil : v[v.count / 2]
         }
-        guard let sides = median(steps[rows].map { $0 ?? .nan }[...]), sides >= 3 * options.minimumEdgeStep,
-              let paper = median(level[rows]), let mat = median(outside[rows]) else { return (0, 0) }
+        guard let sides = median(steps[rows].map { $0 ?? .nan }[...]) else { return (0, 0, false) }
+        guard sides >= 3 * options.minimumEdgeStep, let paper = median(level[rows]), let mat = median(outside[rows])
+        else { return (0, 0, true) }
         // Soft: under `minimumEdgeStep`, or under a quarter of the paper's own sides (where the band meets the paper,
         // its last rows rise a little more, 12 to 34 levels, against 150 to 180 at the cover's edge). And lamp's light,
         // nearer the mat than the paper: the bottom of a pale book's pages, soft at its ends too, is paper (taking
@@ -899,7 +1090,7 @@ public enum PageLayoutDetector {
         }
         let top = run(Array(0..<n)), bottom = run(Array((0..<n).reversed()))
         // Never more than half the rows, both ends together.
-        return top + bottom <= n / 2 ? (top, bottom) : (0, 0)
+        return top + bottom <= n / 2 ? (top, bottom, top > 0 || bottom > 0) : (0, 0, true)
     }
 
     /// How many rows at the top and at the bottom of a region are a ruler laid against the paper, from where each row
@@ -917,6 +1108,18 @@ public enum PageLayoutDetector {
     /// are rounded. The top of a book that bulges in the middle slides on both ends, and stays paper. A cover larger
     /// than the block of an open book shares one side with it, and the corner of a tilted book follows one of the
     /// sides, so neither is taken for a ruler.
+    ///
+    /// Glass weights standing on the page edges join the book's region and stand out beyond both its sides in the
+    /// middle rows (`standingOut`), and the least squares are pulled out by them: the book's own rows above or below
+    /// the glasses are then «off both sides» and straight, like a ruler. On c0032 of «Cultura do Tomateiro», an open
+    /// book under two glasses, the lines lay 19 and 23 pixels outside the book's top corners (twice the tolerance:
+    /// 14.7), and the top 42 rows of the book, page numbers and first line, were taken off as a ruler; c0031, the same
+    /// book under the same glasses, kept them only because its «band» ran past a fifth of the height (83 rows of 273).
+    /// So when a band is found and something stands out, the bands are found again on the straight lines most rows
+    /// follow, as `standingOut` measures them, which the glasses do not pull out, and the smaller is kept: a ruler is
+    /// off those sides too (a ruler wider than the paper is itself what stands out), and the book's own rows are given
+    /// back. Those sides never take a band that the least squares did not: on covers with the lamp's light joined at
+    /// the top, wider than the cover, they would take its rows, and move outlines that were right.
     static func rulerBands(first: [Int], last: [Int]) -> (top: Int, bottom: Int) {
         let n = first.count
         guard n >= 20, last.count == n else { return (0, 0) }
@@ -929,36 +1132,47 @@ public enum PageLayoutDetector {
             let slope = den > 0 ? num / den : 0
             return { mx + slope * (Double($0) - my) }
         }
-        let left = line(first), right = line(last)
-        let width = right(n / 2) - left(n / 2)
-        guard width > 8 else { return (0, 0) }
-        let tolerance = max(2, 0.02 * width)
-        func band(_ rows: [Int]) -> Int {
-            func off(_ i: Int) -> Bool {
-                abs(Double(first[i]) - left(i)) > 2 * tolerance && abs(Double(last[i]) - right(i)) > 2 * tolerance
+        func bands(left: (Int) -> Double, right: (Int) -> Double) -> (top: Int, bottom: Int) {
+            let width = right(n / 2) - left(n / 2)
+            guard width > 8 else { return (0, 0) }
+            let tolerance = max(2, 0.02 * width)
+            func band(_ rows: [Int]) -> Int {
+                func off(_ i: Int) -> Bool {
+                    abs(Double(first[i]) - left(i)) > 2 * tolerance && abs(Double(last[i]) - right(i)) > 2 * tolerance
+                }
+                // The paper begins at the first of `run` rows in a row that follow it on at least one side.
+                let run = max(3, n / 50)
+                var count = 0, along = 0
+                for (k, i) in rows.enumerated() {
+                    along = off(i) ? 0 : along + 1
+                    if along == run { count = k + 1 - run; break }
+                }
+                guard count >= max(2, n / 50), count <= n / 5 else { return 0 }
+                let inBand = Array(rows.prefix(count))
+                // Four fifths of its rows off both sides (a ruler cut slantwise by the picture's edge crosses one of them).
+                guard inBand.filter(off).count * 5 >= count * 4 else { return 0 }
+                func straight(_ values: [Int], _ side: (Int) -> Double) -> Bool {
+                    // Measured against the paper's side, so that a ruler lying along a tilted book is straight too, and
+                    // without the tenth of the rows at either end of the band, where a ruler's corners are rounded.
+                    let offsets = inBand.map { Double(values[$0]) - side($0) }.sorted()
+                    let cut = offsets.count / 10
+                    return offsets[offsets.count - 1 - cut] - offsets[cut] <= tolerance
+                }
+                // Straight along one end at least: the other may be cut slantwise by the edge of the picture.
+                return straight(first, left) || straight(last, right) ? count : 0
             }
-            // The paper begins at the first of `run` rows in a row that follow it on at least one side.
-            let run = max(3, n / 50)
-            var count = 0, along = 0
-            for (k, i) in rows.enumerated() {
-                along = off(i) ? 0 : along + 1
-                if along == run { count = k + 1 - run; break }
-            }
-            guard count >= max(2, n / 50), count <= n / 5 else { return 0 }
-            let inBand = Array(rows.prefix(count))
-            // Four fifths of its rows off both sides (a ruler cut slantwise by the picture's edge crosses one of them).
-            guard inBand.filter(off).count * 5 >= count * 4 else { return 0 }
-            func straight(_ values: [Int], _ side: (Int) -> Double) -> Bool {
-                // Measured against the paper's side, so that a ruler lying along a tilted book is straight too, and
-                // without the tenth of the rows at either end of the band, where a ruler's corners are rounded.
-                let offsets = inBand.map { Double(values[$0]) - side($0) }.sorted()
-                let cut = offsets.count / 10
-                return offsets[offsets.count - 1 - cut] - offsets[cut] <= tolerance
-            }
-            // Straight along one end at least: the other may be cut slantwise by the edge of the picture.
-            return straight(first, left) || straight(last, right) ? count : 0
+            return (band(Array(0..<n)), band(Array((0..<n).reversed())))
         }
-        return (band(Array(0..<n)), band(Array((0..<n).reversed())))
+        let found = bands(left: line(first), right: line(last))
+        guard found.top > 0 || found.bottom > 0 else { return found }
+        // `standingOut` takes a negative start for a row with no pixel, and the ends of a turned region (`turnedBox`,
+        // which gives no empty row) are centred on the paper, negative on its left: they are shifted to start at 0
+        // first. Without this, the outline found on the region with the glasses kept (c0033 and c0036 of «Cultura do
+        // Tomateiro», lying at 0.3° and 0.2°) still lost 27 and 36 rows, and was the smaller of the two outlines.
+        let shift = min(0, first.min() ?? 0)
+        guard let out = standingOut(first: first.map { $0 - shift }, last: last.map { $0 - shift }) else { return found }
+        let along = bands(left: { out.left.at($0) + Double(shift) }, right: { out.right.at($0) + Double(shift) })
+        return (min(found.top, along.top), min(found.bottom, along.bottom))
     }
 
     /// A side of the paper: x = `at(k)` in row k of the rows it was found on.
@@ -1075,6 +1289,35 @@ public enum PageLayoutDetector {
         for k in following { num += (Double(k) - mk) * (Double(values[k]) - mx); den += (Double(k) - mk) * (Double(k) - mk) }
         let slope = den > 0 ? num / den : t
         return SideLine(x: mx + slope * (mid - mk), slope: slope, mid: mid)
+    }
+
+    /// The tilt of a paper turned far from straight (see `paper(of:)`), in degrees, clockwise on the picture, from where
+    /// each row of its region begins (`first`) and ends (`last`): that of the straight line most rows' ends follow
+    /// (`dominantLine`, over the rows `standingOut` measures the sides on), on the side that more rows follow. The
+    /// least squares of `sideAngle` take every row for a side, and on a paper turned by 20° a fifth of the rows end on
+    /// its top or its bottom edge instead (a cover lying at 20° measured 12°); and the lamp's light running down one
+    /// side gives that side a line of its own, which fewer rows follow than follow the clean side (one side said −0.9°
+    /// with 77 rows of 109, the other 20.4° with 105, for a cover lying at 20.3°).
+    static func tiltAlongTheSides(first: [Int], last: [Int]) -> Double? {
+        let n = first.count
+        guard n >= 20, last.count == n else { return nil }
+        let middle = ((n / 10)..<(n - n / 10)).filter { first[$0] >= 0 }
+        guard middle.count >= 10 else { return nil }
+        let widths = middle.map { last[$0] - first[$0] }.sorted()
+        let width = Double(widths[widths.count / 2])
+        guard width > 16 else { return nil }
+        let rows = middle.filter { Double(last[$0] - first[$0]) >= 0.5 * width }
+        let band = max(2, 0.005 * width)
+        guard let left = dominantLine(first, rows: rows, band: band, near: band),
+              let right = dominantLine(last, rows: rows, band: band, near: band) else { return nil }
+        func following(_ values: [Int], _ line: SideLine) -> Int {
+            rows.filter { abs(Double(values[$0]) - line.at($0)) <= band }.count
+        }
+        let side = following(first, left) > following(last, right) ? left : right
+        // An upright side turned clockwise leans to the left going down (see `sideAngle`).
+        let degrees = -atan(side.slope) * 180 / .pi
+        guard abs(degrees) <= 45 else { return nil }
+        return (degrees * 10).rounded() / 10
     }
 
     /// The box of a tilted region along its own sides: the pixels turned straight about `centre` (by −`degrees`), the

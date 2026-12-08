@@ -9,6 +9,13 @@ Nasceu para a Biblioteca Hortícola, uma biblioteca digital de livros portuguese
 **Estado: no princípio, e a mudar.** O Copista é público desde a versão 0.2.1: já se usa em livros a sério, mas
 ainda tem arestas por limar e pode mudar de uma versão para a outra.
 
+**Novo na 0.2.4.** Uma capa ou uma folha solta pousada de esguelha, até uns 45°, passa a ser contornada e
+endireitada pelas suas próprias bordas, também quando um candeeiro ilumina o tapete à volta dela: antes, uma capa
+rodada mais do que uns graus ficava com o contorno torto, ou sem nenhum, e podia passar por um livro aberto. E um
+livro aberto seguro por pesos de vidro pousados nas bordas das páginas fica com o cimo e o fundo: as linhas do
+próprio livro acima ou abaixo dos pesos passavam por uma régua, e os números das páginas e as primeiras linhas
+ficavam de fora.
+
 *Read in English: [README.md](README.md).*
 
 ## O que faz

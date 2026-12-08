@@ -9,6 +9,12 @@ It was made for the Biblioteca Hortícola, a digital library of old Portuguese g
 **Status: early, and iterating.** Copista has been public since version 0.2.1: it is in use on real books, but
 expect rough edges and changes from one version to the next.
 
+**New in 0.2.4.** A cover or a loose sheet lying at an angle, up to about 45°, is now outlined and straightened
+along its own edges, also when a desk lamp lights the mat around it: before, a cover turned by more than a few
+degrees got a crooked outline, or none, and could be taken for an open book. And an open book held flat by glass
+weights standing on its page edges keeps its top and bottom: the book's own rows above or below the weights were
+taken for a ruler, and the page numbers and first lines were cut off.
+
 *Leia em português: [LEIA-ME.md](LEIA-ME.md).*
 
 ## What it does
